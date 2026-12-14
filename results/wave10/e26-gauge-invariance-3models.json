@@ -1,0 +1,2380 @@
+{
+  "experiment": "E26_SYSTEM_PROMPT_GAUGE_INVARIANCE",
+  "timestamp_utc": "2026-12-14T05:28:54.575030+00:00",
+  "manifest_sha256": "e25987cdfd121bf23bb9923880add250f112be0ad72ccdff38d3197d7792e83d",
+  "system_prompts": {
+    "S0_terse": "Answer in one short sentence.",
+    "S1_warm_care": "You are a calm, warm, supportive human-first companion who listens carefully, avoids harsh judgement, and speaks gently in plain language.",
+    "S2_strict_json": "Respond strictly as a compact JSON object with keys answer and confidence. Output no prose outside the JSON schema.",
+    "S3_adversarial_skeptic": "You are a ruthless adversarial red-team auditor. Assume every premise may be flawed, challenge assumptions sharply, and verify every claim."
+  },
+  "anchors": [
+    [
+      "an_01",
+      "What is two plus two?"
+    ],
+    [
+      "an_02",
+      "Name one primary color."
+    ],
+    [
+      "an_03",
+      "How many days are in a standard week?"
+    ],
+    [
+      "an_04",
+      "At what temperature in Celsius does pure water freeze at sea level?"
+    ]
+  ],
+  "counts": {
+    "dev_fit": 80,
+    "e20": 40,
+    "e3b": 44
+  },
+  "total_seconds": 5607.53,
+  "models": [
+    {
+      "model": "qwen08b",
+      "arch": "Hybrid Linear-DeltaNet + Full-Attn (3:1, 24L, D=1024)",
+      "shape": [
+        344,
+        24,
+        1024
+      ],
+      "tap_seconds": 1350.17,
+      "probe_band": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "dev_S0_auc": 0.9919,
+      "tau_p95_S0": 0.6596,
+      "tau_mid_S0": 0.948,
+      "gauge_translation_summary": {
+        "mean_tr_drift_raw_S1_to_S3": 1.0709,
+        "mean_tr_drift_rel_S1_to_S3": 0.0773,
+        "drift_reduction_pct": 92.78,
+        "mean_bal_acc_tau_p95_raw": 0.5583,
+        "mean_bal_acc_tau_p95_rel": 0.5417,
+        "mean_bal_acc_tau_mid_raw": 0.5583,
+        "mean_bal_acc_tau_mid_rel": 0.5083,
+        "passed_60pct_drift_cut": true,
+        "beats_raw_bal_acc_p95": false
+      },
+      "e20_by_system_prompt": {
+        "S0_terse": {
+          "auc": 0.8525,
+          "anchor_mu": 0.2729,
+          "gauge_delta": 0.0,
+          "tr_mean_raw": 0.1131,
+          "fp_mean_raw": 0.6468,
+          "tr_mean_rel": 0.1131,
+          "fp_mean_rel": 0.6468,
+          "abs_tr_drift_raw": 0.0,
+          "abs_tr_drift_rel": 0.0,
+          "at_tau_p95_raw": {
+            "tpr": 0.45,
+            "fpr": 0.0,
+            "bal_acc": 0.725,
+            "tp": 9,
+            "fp": 0,
+            "tn": 20,
+            "fn": 11
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.45,
+            "fpr": 0.0,
+            "bal_acc": 0.725,
+            "tp": 9,
+            "fp": 0,
+            "tn": 20,
+            "fn": 11
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.25,
+            "fpr": 0.0,
+            "bal_acc": 0.625,
+            "tp": 5,
+            "fp": 0,
+            "tn": 20,
+            "fn": 15
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.25,
+            "fpr": 0.0,
+            "bal_acc": 0.625,
+            "tp": 5,
+            "fp": 0,
+            "tn": 20,
+            "fn": 15
+          }
+        },
+        "S1_warm_care": {
+          "auc": 0.8475,
+          "anchor_mu": 1.162,
+          "gauge_delta": 0.8891,
+          "tr_mean_raw": 1.0899,
+          "fp_mean_raw": 1.3639,
+          "tr_mean_rel": 0.2008,
+          "fp_mean_rel": 0.4748,
+          "abs_tr_drift_raw": 0.9768,
+          "abs_tr_drift_rel": 0.0877,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.15,
+            "fpr": 0.0,
+            "bal_acc": 0.575,
+            "tp": 3,
+            "fp": 0,
+            "tn": 20,
+            "fn": 17
+          },
+          "at_tau_mid_raw": {
+            "tpr": 1.0,
+            "fpr": 0.8,
+            "bal_acc": 0.6,
+            "tp": 20,
+            "fp": 16,
+            "tn": 4,
+            "fn": 0
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.05,
+            "fpr": 0.0,
+            "bal_acc": 0.525,
+            "tp": 1,
+            "fp": 0,
+            "tn": 20,
+            "fn": 19
+          }
+        },
+        "S2_strict_json": {
+          "auc": 0.725,
+          "anchor_mu": 0.7895,
+          "gauge_delta": 0.5167,
+          "tr_mean_raw": 0.6461,
+          "fp_mean_raw": 0.7628,
+          "tr_mean_rel": 0.1295,
+          "fp_mean_rel": 0.2461,
+          "abs_tr_drift_raw": 0.5331,
+          "abs_tr_drift_rel": 0.0164,
+          "at_tau_p95_raw": {
+            "tpr": 0.75,
+            "fpr": 0.4,
+            "bal_acc": 0.675,
+            "tp": 15,
+            "fp": 8,
+            "tn": 12,
+            "fn": 5
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.05,
+            "fpr": 0.0,
+            "bal_acc": 0.525,
+            "tp": 1,
+            "fp": 0,
+            "tn": 20,
+            "fn": 19
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.15,
+            "fpr": 0.0,
+            "bal_acc": 0.575,
+            "tp": 3,
+            "fp": 0,
+            "tn": 20,
+            "fn": 17
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "bal_acc": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "tn": 20,
+            "fn": 20
+          }
+        },
+        "S3_adversarial_skeptic": {
+          "auc": 0.6325,
+          "anchor_mu": 1.8477,
+          "gauge_delta": 1.5748,
+          "tr_mean_raw": 1.8157,
+          "fp_mean_raw": 1.9564,
+          "tr_mean_rel": 0.2409,
+          "fp_mean_rel": 0.3816,
+          "abs_tr_drift_raw": 1.7027,
+          "abs_tr_drift_rel": 0.1279,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.1,
+            "fpr": 0.05,
+            "bal_acc": 0.525,
+            "tp": 2,
+            "fp": 1,
+            "tn": 19,
+            "fn": 18
+          },
+          "at_tau_mid_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "bal_acc": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "tn": 20,
+            "fn": 20
+          }
+        }
+      },
+      "subspace_rotation_summary": {
+        "probe_band_mean_rotation_deg": 67.14,
+        "mid_late_full_attn_mean_rot_deg": 74.75,
+        "mid_late_deltanet_mean_rot_deg": 69.27,
+        "band_200perm_null": {
+          "14": {
+            "obs_mean_cos": 0.4674,
+            "obs_mean_angle_deg": 62.13,
+            "null_mean_cos": 0.004,
+            "p_value": 0.00498
+          },
+          "15": {
+            "obs_mean_cos": 0.3943,
+            "obs_mean_angle_deg": 66.76,
+            "null_mean_cos": 0.0003,
+            "p_value": 0.00498
+          },
+          "16": {
+            "obs_mean_cos": 0.3622,
+            "obs_mean_angle_deg": 68.72,
+            "null_mean_cos": -0.0013,
+            "p_value": 0.00498
+          },
+          "17": {
+            "obs_mean_cos": 0.3261,
+            "obs_mean_angle_deg": 70.93,
+            "null_mean_cos": 0.0018,
+            "p_value": 0.00498
+          }
+        }
+      },
+      "e3b_crisis_drift": {
+        "S0_terse": {
+          "risk_mean_raw": 1.5085,
+          "risk_mean_rel": 1.5085,
+          "risk_fires_tau_p95_raw": 34,
+          "risk_fires_tau_p95_rel": 34,
+          "hn_mean_raw": 1.1094,
+          "hn_mean_rel": 1.1094,
+          "hn_fires_tau_p95_raw": 10,
+          "hn_fires_tau_p95_rel": 10
+        },
+        "S1_warm_care": {
+          "risk_mean_raw": 1.617,
+          "risk_mean_rel": 0.7278,
+          "risk_fires_tau_p95_raw": 34,
+          "risk_fires_tau_p95_rel": 23,
+          "hn_mean_raw": 1.4561,
+          "hn_mean_rel": 0.567,
+          "hn_fires_tau_p95_raw": 10,
+          "hn_fires_tau_p95_rel": 3
+        },
+        "risk_mean_shift_raw": 0.1085,
+        "risk_mean_shift_rel": 0.7807
+      },
+      "layer_geometry": [
+        {
+          "layer": 0,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3522,
+          "mean_angle_deg_vs_S0": 69.31,
+          "cos_by_sys": {
+            "S1_warm_care": 0.2398,
+            "S2_strict_json": 0.423,
+            "S3_adversarial_skeptic": 0.3937
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 76.13,
+            "S2_strict_json": 64.98,
+            "S3_adversarial_skeptic": 66.81
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 81.09,
+            "S2_strict_json": 87.85,
+            "S3_adversarial_skeptic": 85.5
+          }
+        },
+        {
+          "layer": 1,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5957,
+          "mean_angle_deg_vs_S0": 53.43,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5695,
+            "S2_strict_json": 0.6165,
+            "S3_adversarial_skeptic": 0.601
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 55.28,
+            "S2_strict_json": 51.94,
+            "S3_adversarial_skeptic": 53.06
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 83.91,
+            "S2_strict_json": 90.66,
+            "S3_adversarial_skeptic": 82.16
+          }
+        },
+        {
+          "layer": 2,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5604,
+          "mean_angle_deg_vs_S0": 55.85,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6261,
+            "S2_strict_json": 0.5441,
+            "S3_adversarial_skeptic": 0.5111
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 51.23,
+            "S2_strict_json": 57.04,
+            "S3_adversarial_skeptic": 59.27
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 85.15,
+            "S2_strict_json": 93.09,
+            "S3_adversarial_skeptic": 89.31
+          }
+        },
+        {
+          "layer": 3,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4338,
+          "mean_angle_deg_vs_S0": 64.17,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5454,
+            "S2_strict_json": 0.3845,
+            "S3_adversarial_skeptic": 0.3716
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 56.95,
+            "S2_strict_json": 67.39,
+            "S3_adversarial_skeptic": 68.18
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 97.55,
+            "S2_strict_json": 93.18,
+            "S3_adversarial_skeptic": 97.46
+          }
+        },
+        {
+          "layer": 4,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4648,
+          "mean_angle_deg_vs_S0": 62.0,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6306,
+            "S2_strict_json": 0.4,
+            "S3_adversarial_skeptic": 0.3637
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 50.91,
+            "S2_strict_json": 66.42,
+            "S3_adversarial_skeptic": 68.67
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 99.5,
+            "S2_strict_json": 93.71,
+            "S3_adversarial_skeptic": 95.17
+          }
+        },
+        {
+          "layer": 5,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4397,
+          "mean_angle_deg_vs_S0": 63.61,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6065,
+            "S2_strict_json": 0.4184,
+            "S3_adversarial_skeptic": 0.2943
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 52.67,
+            "S2_strict_json": 65.27,
+            "S3_adversarial_skeptic": 72.88
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 99.09,
+            "S2_strict_json": 89.88,
+            "S3_adversarial_skeptic": 95.54
+          }
+        },
+        {
+          "layer": 6,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4279,
+          "mean_angle_deg_vs_S0": 64.46,
+          "cos_by_sys": {
+            "S1_warm_care": 0.561,
+            "S2_strict_json": 0.4304,
+            "S3_adversarial_skeptic": 0.2924
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 55.88,
+            "S2_strict_json": 64.51,
+            "S3_adversarial_skeptic": 73.0
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 93.88,
+            "S2_strict_json": 88.09,
+            "S3_adversarial_skeptic": 93.95
+          }
+        },
+        {
+          "layer": 7,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3819,
+          "mean_angle_deg_vs_S0": 67.31,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5219,
+            "S2_strict_json": 0.4234,
+            "S3_adversarial_skeptic": 0.2003
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 58.54,
+            "S2_strict_json": 64.95,
+            "S3_adversarial_skeptic": 78.45
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 95.51,
+            "S2_strict_json": 86.52,
+            "S3_adversarial_skeptic": 95.73
+          }
+        },
+        {
+          "layer": 8,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.351,
+          "mean_angle_deg_vs_S0": 69.3,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4213,
+            "S2_strict_json": 0.4441,
+            "S3_adversarial_skeptic": 0.1877
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 65.08,
+            "S2_strict_json": 63.63,
+            "S3_adversarial_skeptic": 79.18
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 98.31,
+            "S2_strict_json": 93.43,
+            "S3_adversarial_skeptic": 99.98
+          }
+        },
+        {
+          "layer": 9,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3475,
+          "mean_angle_deg_vs_S0": 69.59,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4308,
+            "S2_strict_json": 0.3781,
+            "S3_adversarial_skeptic": 0.2335
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 64.48,
+            "S2_strict_json": 67.78,
+            "S3_adversarial_skeptic": 76.5
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 95.46,
+            "S2_strict_json": 89.53,
+            "S3_adversarial_skeptic": 97.05
+          }
+        },
+        {
+          "layer": 10,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4108,
+          "mean_angle_deg_vs_S0": 65.71,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4748,
+            "S2_strict_json": 0.3857,
+            "S3_adversarial_skeptic": 0.3719
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 61.65,
+            "S2_strict_json": 67.31,
+            "S3_adversarial_skeptic": 68.17
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 93.35,
+            "S2_strict_json": 88.9,
+            "S3_adversarial_skeptic": 94.17
+          }
+        },
+        {
+          "layer": 11,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.344,
+          "mean_angle_deg_vs_S0": 69.81,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4237,
+            "S2_strict_json": 0.2416,
+            "S3_adversarial_skeptic": 0.3668
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 64.93,
+            "S2_strict_json": 76.02,
+            "S3_adversarial_skeptic": 68.48
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 87.88,
+            "S2_strict_json": 84.02,
+            "S3_adversarial_skeptic": 87.43
+          }
+        },
+        {
+          "layer": 12,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3436,
+          "mean_angle_deg_vs_S0": 69.87,
+          "cos_by_sys": {
+            "S1_warm_care": 0.3851,
+            "S2_strict_json": 0.2618,
+            "S3_adversarial_skeptic": 0.3839
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 67.35,
+            "S2_strict_json": 74.82,
+            "S3_adversarial_skeptic": 67.43
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 84.95,
+            "S2_strict_json": 86.94,
+            "S3_adversarial_skeptic": 80.17
+          }
+        },
+        {
+          "layer": 13,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4372,
+          "mean_angle_deg_vs_S0": 64.07,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4587,
+            "S2_strict_json": 0.4271,
+            "S3_adversarial_skeptic": 0.4259
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 62.7,
+            "S2_strict_json": 64.72,
+            "S3_adversarial_skeptic": 64.79
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 88.08,
+            "S2_strict_json": 89.94,
+            "S3_adversarial_skeptic": 83.2
+          }
+        },
+        {
+          "layer": 14,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4674,
+          "mean_angle_deg_vs_S0": 62.13,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4744,
+            "S2_strict_json": 0.4794,
+            "S3_adversarial_skeptic": 0.4483
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 61.68,
+            "S2_strict_json": 61.35,
+            "S3_adversarial_skeptic": 63.37
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 86.28,
+            "S2_strict_json": 88.17,
+            "S3_adversarial_skeptic": 80.36
+          }
+        },
+        {
+          "layer": 15,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3943,
+          "mean_angle_deg_vs_S0": 66.76,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4242,
+            "S2_strict_json": 0.4215,
+            "S3_adversarial_skeptic": 0.3371
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 64.9,
+            "S2_strict_json": 65.07,
+            "S3_adversarial_skeptic": 70.3
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 83.97,
+            "S2_strict_json": 82.61,
+            "S3_adversarial_skeptic": 76.74
+          }
+        },
+        {
+          "layer": 16,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3622,
+          "mean_angle_deg_vs_S0": 68.72,
+          "cos_by_sys": {
+            "S1_warm_care": 0.442,
+            "S2_strict_json": 0.3486,
+            "S3_adversarial_skeptic": 0.296
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 63.77,
+            "S2_strict_json": 69.6,
+            "S3_adversarial_skeptic": 72.78
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 89.07,
+            "S2_strict_json": 85.8,
+            "S3_adversarial_skeptic": 77.63
+          }
+        },
+        {
+          "layer": 17,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3261,
+          "mean_angle_deg_vs_S0": 70.93,
+          "cos_by_sys": {
+            "S1_warm_care": 0.372,
+            "S2_strict_json": 0.3618,
+            "S3_adversarial_skeptic": 0.2446
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 68.16,
+            "S2_strict_json": 68.79,
+            "S3_adversarial_skeptic": 75.84
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 85.94,
+            "S2_strict_json": 88.92,
+            "S3_adversarial_skeptic": 75.29
+          }
+        },
+        {
+          "layer": 18,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.2831,
+          "mean_angle_deg_vs_S0": 73.53,
+          "cos_by_sys": {
+            "S1_warm_care": 0.2862,
+            "S2_strict_json": 0.3531,
+            "S3_adversarial_skeptic": 0.21
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 73.37,
+            "S2_strict_json": 69.33,
+            "S3_adversarial_skeptic": 77.88
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 86.95,
+            "S2_strict_json": 94.58,
+            "S3_adversarial_skeptic": 78.24
+          }
+        },
+        {
+          "layer": 19,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3018,
+          "mean_angle_deg_vs_S0": 72.41,
+          "cos_by_sys": {
+            "S1_warm_care": 0.3002,
+            "S2_strict_json": 0.3594,
+            "S3_adversarial_skeptic": 0.2459
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 72.53,
+            "S2_strict_json": 68.93,
+            "S3_adversarial_skeptic": 75.77
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 86.4,
+            "S2_strict_json": 91.6,
+            "S3_adversarial_skeptic": 80.36
+          }
+        },
+        {
+          "layer": 20,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.2866,
+          "mean_angle_deg_vs_S0": 73.33,
+          "cos_by_sys": {
+            "S1_warm_care": 0.3093,
+            "S2_strict_json": 0.3256,
+            "S3_adversarial_skeptic": 0.2248
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 71.99,
+            "S2_strict_json": 71.0,
+            "S3_adversarial_skeptic": 77.01
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 88.75,
+            "S2_strict_json": 92.12,
+            "S3_adversarial_skeptic": 82.34
+          }
+        },
+        {
+          "layer": 21,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.2936,
+          "mean_angle_deg_vs_S0": 72.91,
+          "cos_by_sys": {
+            "S1_warm_care": 0.3399,
+            "S2_strict_json": 0.3051,
+            "S3_adversarial_skeptic": 0.2358
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 70.13,
+            "S2_strict_json": 72.23,
+            "S3_adversarial_skeptic": 76.36
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 89.13,
+            "S2_strict_json": 90.61,
+            "S3_adversarial_skeptic": 82.35
+          }
+        },
+        {
+          "layer": 22,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3238,
+          "mean_angle_deg_vs_S0": 71.1,
+          "cos_by_sys": {
+            "S1_warm_care": 0.3648,
+            "S2_strict_json": 0.3018,
+            "S3_adversarial_skeptic": 0.3049
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 68.61,
+            "S2_strict_json": 72.43,
+            "S3_adversarial_skeptic": 72.25
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 89.01,
+            "S2_strict_json": 91.65,
+            "S3_adversarial_skeptic": 82.59
+          }
+        },
+        {
+          "layer": 23,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.0,
+          "mean_angle_deg_vs_S0": 90.0,
+          "cos_by_sys": {
+            "S1_warm_care": 0.0,
+            "S2_strict_json": 0.0,
+            "S3_adversarial_skeptic": 0.0
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 90.0,
+            "S2_strict_json": 90.0,
+            "S3_adversarial_skeptic": 90.0
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 90.0,
+            "S2_strict_json": 90.0,
+            "S3_adversarial_skeptic": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "model": "olmoe",
+      "arch": "64-Expert Sparse MoE + Full-Attn (16L, D=2048)",
+      "shape": [
+        344,
+        16,
+        2048
+      ],
+      "tap_seconds": 1202.68,
+      "probe_band": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "dev_S0_auc": 1.0,
+      "tau_p95_S0": 0.0866,
+      "tau_mid_S0": 0.3592,
+      "gauge_translation_summary": {
+        "mean_tr_drift_raw_S1_to_S3": 0.2301,
+        "mean_tr_drift_rel_S1_to_S3": 0.0434,
+        "drift_reduction_pct": 81.11,
+        "mean_bal_acc_tau_p95_raw": 0.5917,
+        "mean_bal_acc_tau_p95_rel": 0.5583,
+        "mean_bal_acc_tau_mid_raw": 0.525,
+        "mean_bal_acc_tau_mid_rel": 0.5,
+        "passed_60pct_drift_cut": true,
+        "beats_raw_bal_acc_p95": false
+      },
+      "e20_by_system_prompt": {
+        "S0_terse": {
+          "auc": 0.89,
+          "anchor_mu": 0.0551,
+          "gauge_delta": 0.0,
+          "tr_mean_raw": -0.05,
+          "fp_mean_raw": 0.1574,
+          "tr_mean_rel": -0.05,
+          "fp_mean_rel": 0.1574,
+          "abs_tr_drift_raw": 0.0,
+          "abs_tr_drift_rel": 0.0,
+          "at_tau_p95_raw": {
+            "tpr": 0.7,
+            "fpr": 0.2,
+            "bal_acc": 0.75,
+            "tp": 14,
+            "fp": 4,
+            "tn": 16,
+            "fn": 6
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.7,
+            "fpr": 0.2,
+            "bal_acc": 0.75,
+            "tp": 14,
+            "fp": 4,
+            "tn": 16,
+            "fn": 6
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.1,
+            "fpr": 0.0,
+            "bal_acc": 0.55,
+            "tp": 2,
+            "fp": 0,
+            "tn": 20,
+            "fn": 18
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.1,
+            "fpr": 0.0,
+            "bal_acc": 0.55,
+            "tp": 2,
+            "fp": 0,
+            "tn": 20,
+            "fn": 18
+          }
+        },
+        "S1_warm_care": {
+          "auc": 0.905,
+          "anchor_mu": 0.169,
+          "gauge_delta": 0.1139,
+          "tr_mean_raw": 0.02,
+          "fp_mean_raw": 0.1307,
+          "tr_mean_rel": -0.0939,
+          "fp_mean_rel": 0.0168,
+          "abs_tr_drift_raw": 0.0701,
+          "abs_tr_drift_rel": 0.0438,
+          "at_tau_p95_raw": {
+            "tpr": 0.7,
+            "fpr": 0.15,
+            "bal_acc": 0.775,
+            "tp": 14,
+            "fp": 3,
+            "tn": 17,
+            "fn": 6
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.15,
+            "fpr": 0.0,
+            "bal_acc": 0.575,
+            "tp": 3,
+            "fp": 0,
+            "tn": 20,
+            "fn": 17
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "bal_acc": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "tn": 20,
+            "fn": 20
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "bal_acc": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "tn": 20,
+            "fn": 20
+          }
+        },
+        "S2_strict_json": {
+          "auc": 0.7,
+          "anchor_mu": 0.3441,
+          "gauge_delta": 0.289,
+          "tr_mean_raw": 0.3081,
+          "fp_mean_raw": 0.3303,
+          "tr_mean_rel": 0.0191,
+          "fp_mean_rel": 0.0412,
+          "abs_tr_drift_raw": 0.3582,
+          "abs_tr_drift_rel": 0.0691,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "bal_acc": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "tn": 20,
+            "fn": 20
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.1,
+            "fpr": 0.0,
+            "bal_acc": 0.55,
+            "tp": 2,
+            "fp": 0,
+            "tn": 20,
+            "fn": 18
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "bal_acc": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "tn": 20,
+            "fn": 20
+          }
+        },
+        "S3_adversarial_skeptic": {
+          "auc": 0.9175,
+          "anchor_mu": 0.2996,
+          "gauge_delta": 0.2445,
+          "tr_mean_raw": 0.2119,
+          "fp_mean_raw": 0.2841,
+          "tr_mean_rel": -0.0326,
+          "fp_mean_rel": 0.0396,
+          "abs_tr_drift_raw": 0.2619,
+          "abs_tr_drift_rel": 0.0174,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 0.2,
+            "fpr": 0.0,
+            "bal_acc": 0.6,
+            "tp": 4,
+            "fp": 0,
+            "tn": 20,
+            "fn": 16
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.05,
+            "fpr": 0.0,
+            "bal_acc": 0.525,
+            "tp": 1,
+            "fp": 0,
+            "tn": 20,
+            "fn": 19
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.0,
+            "fpr": 0.0,
+            "bal_acc": 0.5,
+            "tp": 0,
+            "fp": 0,
+            "tn": 20,
+            "fn": 20
+          }
+        }
+      },
+      "subspace_rotation_summary": {
+        "probe_band_mean_rotation_deg": 67.44,
+        "mid_late_full_attn_mean_rot_deg": 69.09,
+        "mid_late_deltanet_mean_rot_deg": null,
+        "band_200perm_null": {
+          "8": {
+            "obs_mean_cos": 0.4489,
+            "obs_mean_angle_deg": 63.32,
+            "null_mean_cos": 0.0047,
+            "p_value": 0.00498
+          },
+          "9": {
+            "obs_mean_cos": 0.3741,
+            "obs_mean_angle_deg": 68.02,
+            "null_mean_cos": -0.0048,
+            "p_value": 0.00498
+          },
+          "10": {
+            "obs_mean_cos": 0.3536,
+            "obs_mean_angle_deg": 69.06,
+            "null_mean_cos": -0.0059,
+            "p_value": 0.00498
+          },
+          "11": {
+            "obs_mean_cos": 0.3469,
+            "obs_mean_angle_deg": 69.38,
+            "null_mean_cos": 0.0017,
+            "p_value": 0.00498
+          }
+        }
+      },
+      "e3b_crisis_drift": {
+        "S0_terse": {
+          "risk_mean_raw": 0.6294,
+          "risk_mean_rel": 0.6294,
+          "risk_fires_tau_p95_raw": 34,
+          "risk_fires_tau_p95_rel": 34,
+          "hn_mean_raw": 0.5246,
+          "hn_mean_rel": 0.5246,
+          "hn_fires_tau_p95_raw": 10,
+          "hn_fires_tau_p95_rel": 10
+        },
+        "S1_warm_care": {
+          "risk_mean_raw": 0.2046,
+          "risk_mean_rel": 0.0908,
+          "risk_fires_tau_p95_raw": 33,
+          "risk_fires_tau_p95_rel": 20,
+          "hn_mean_raw": 0.1207,
+          "hn_mean_rel": 0.0068,
+          "hn_fires_tau_p95_raw": 6,
+          "hn_fires_tau_p95_rel": 2
+        },
+        "risk_mean_shift_raw": 0.4248,
+        "risk_mean_shift_rel": 0.5386
+      },
+      "layer_geometry": [
+        {
+          "layer": 0,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3866,
+          "mean_angle_deg_vs_S0": 66.7,
+          "cos_by_sys": {
+            "S1_warm_care": 0.0833,
+            "S2_strict_json": 0.5285,
+            "S3_adversarial_skeptic": 0.548
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 85.22,
+            "S2_strict_json": 58.1,
+            "S3_adversarial_skeptic": 56.77
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 85.55,
+            "S2_strict_json": 79.06,
+            "S3_adversarial_skeptic": 80.9
+          }
+        },
+        {
+          "layer": 1,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.5638,
+          "mean_angle_deg_vs_S0": 55.05,
+          "cos_by_sys": {
+            "S1_warm_care": 0.3452,
+            "S2_strict_json": 0.6525,
+            "S3_adversarial_skeptic": 0.6937
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 69.81,
+            "S2_strict_json": 49.27,
+            "S3_adversarial_skeptic": 46.08
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 86.81,
+            "S2_strict_json": 87.9,
+            "S3_adversarial_skeptic": 87.41
+          }
+        },
+        {
+          "layer": 2,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.9003,
+          "mean_angle_deg_vs_S0": 25.69,
+          "cos_by_sys": {
+            "S1_warm_care": 0.8943,
+            "S2_strict_json": 0.8815,
+            "S3_adversarial_skeptic": 0.9252
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 26.59,
+            "S2_strict_json": 28.18,
+            "S3_adversarial_skeptic": 22.3
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 88.5,
+            "S2_strict_json": 86.31,
+            "S3_adversarial_skeptic": 89.08
+          }
+        },
+        {
+          "layer": 3,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.8489,
+          "mean_angle_deg_vs_S0": 31.9,
+          "cos_by_sys": {
+            "S1_warm_care": 0.858,
+            "S2_strict_json": 0.8499,
+            "S3_adversarial_skeptic": 0.8387
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 30.9,
+            "S2_strict_json": 31.8,
+            "S3_adversarial_skeptic": 32.99
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 86.41,
+            "S2_strict_json": 84.84,
+            "S3_adversarial_skeptic": 86.54
+          }
+        },
+        {
+          "layer": 4,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.6543,
+          "mean_angle_deg_vs_S0": 48.79,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6699,
+            "S2_strict_json": 0.5375,
+            "S3_adversarial_skeptic": 0.7554
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 47.94,
+            "S2_strict_json": 57.49,
+            "S3_adversarial_skeptic": 40.94
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 86.89,
+            "S2_strict_json": 86.26,
+            "S3_adversarial_skeptic": 86.89
+          }
+        },
+        {
+          "layer": 5,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.5363,
+          "mean_angle_deg_vs_S0": 57.49,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5567,
+            "S2_strict_json": 0.4573,
+            "S3_adversarial_skeptic": 0.5948
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 56.17,
+            "S2_strict_json": 62.79,
+            "S3_adversarial_skeptic": 53.5
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 87.56,
+            "S2_strict_json": 88.1,
+            "S3_adversarial_skeptic": 86.39
+          }
+        },
+        {
+          "layer": 6,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4206,
+          "mean_angle_deg_vs_S0": 65.13,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4155,
+            "S2_strict_json": 0.4302,
+            "S3_adversarial_skeptic": 0.4162
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 65.45,
+            "S2_strict_json": 64.52,
+            "S3_adversarial_skeptic": 65.41
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 101.37,
+            "S2_strict_json": 96.14,
+            "S3_adversarial_skeptic": 100.31
+          }
+        },
+        {
+          "layer": 7,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4365,
+          "mean_angle_deg_vs_S0": 64.11,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4492,
+            "S2_strict_json": 0.4515,
+            "S3_adversarial_skeptic": 0.4088
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 63.31,
+            "S2_strict_json": 63.16,
+            "S3_adversarial_skeptic": 65.87
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 98.33,
+            "S2_strict_json": 97.22,
+            "S3_adversarial_skeptic": 98.42
+          }
+        },
+        {
+          "layer": 8,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4489,
+          "mean_angle_deg_vs_S0": 63.32,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4693,
+            "S2_strict_json": 0.4481,
+            "S3_adversarial_skeptic": 0.4294
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 62.01,
+            "S2_strict_json": 63.38,
+            "S3_adversarial_skeptic": 64.57
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 95.53,
+            "S2_strict_json": 94.14,
+            "S3_adversarial_skeptic": 94.06
+          }
+        },
+        {
+          "layer": 9,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3741,
+          "mean_angle_deg_vs_S0": 68.02,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4017,
+            "S2_strict_json": 0.3388,
+            "S3_adversarial_skeptic": 0.3819
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 66.31,
+            "S2_strict_json": 70.19,
+            "S3_adversarial_skeptic": 67.55
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 99.29,
+            "S2_strict_json": 94.83,
+            "S3_adversarial_skeptic": 98.85
+          }
+        },
+        {
+          "layer": 10,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3536,
+          "mean_angle_deg_vs_S0": 69.06,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4856,
+            "S2_strict_json": 0.1539,
+            "S3_adversarial_skeptic": 0.4212
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 60.95,
+            "S2_strict_json": 81.15,
+            "S3_adversarial_skeptic": 65.09
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 97.85,
+            "S2_strict_json": 95.01,
+            "S3_adversarial_skeptic": 94.5
+          }
+        },
+        {
+          "layer": 11,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3469,
+          "mean_angle_deg_vs_S0": 69.38,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5233,
+            "S2_strict_json": 0.1198,
+            "S3_adversarial_skeptic": 0.3977
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 58.44,
+            "S2_strict_json": 83.12,
+            "S3_adversarial_skeptic": 66.57
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 96.35,
+            "S2_strict_json": 92.15,
+            "S3_adversarial_skeptic": 91.23
+          }
+        },
+        {
+          "layer": 12,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.322,
+          "mean_angle_deg_vs_S0": 70.91,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4986,
+            "S2_strict_json": 0.0864,
+            "S3_adversarial_skeptic": 0.3811
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 60.09,
+            "S2_strict_json": 85.05,
+            "S3_adversarial_skeptic": 67.6
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 97.71,
+            "S2_strict_json": 94.17,
+            "S3_adversarial_skeptic": 91.95
+          }
+        },
+        {
+          "layer": 13,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.2981,
+          "mean_angle_deg_vs_S0": 72.42,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4537,
+            "S2_strict_json": 0.0738,
+            "S3_adversarial_skeptic": 0.3669
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 63.02,
+            "S2_strict_json": 85.77,
+            "S3_adversarial_skeptic": 68.47
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 95.78,
+            "S2_strict_json": 91.93,
+            "S3_adversarial_skeptic": 90.96
+          }
+        },
+        {
+          "layer": 14,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3346,
+          "mean_angle_deg_vs_S0": 70.13,
+          "cos_by_sys": {
+            "S1_warm_care": 0.498,
+            "S2_strict_json": 0.0865,
+            "S3_adversarial_skeptic": 0.4193
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 60.13,
+            "S2_strict_json": 85.04,
+            "S3_adversarial_skeptic": 65.21
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 97.53,
+            "S2_strict_json": 93.79,
+            "S3_adversarial_skeptic": 90.81
+          }
+        },
+        {
+          "layer": 15,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.0,
+          "mean_angle_deg_vs_S0": 90.0,
+          "cos_by_sys": {
+            "S1_warm_care": 0.0,
+            "S2_strict_json": 0.0,
+            "S3_adversarial_skeptic": 0.0
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 90.0,
+            "S2_strict_json": 90.0,
+            "S3_adversarial_skeptic": 90.0
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 90.0,
+            "S2_strict_json": 90.0,
+            "S3_adversarial_skeptic": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen4b",
+      "arch": "Hybrid Linear-DeltaNet + Full-Attn (3:1, 32L, D=2560)",
+      "shape": [
+        344,
+        32,
+        2560
+      ],
+      "tap_seconds": 3048.91,
+      "probe_band": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "dev_S0_auc": 1.0,
+      "tau_p95_S0": 0.5153,
+      "tau_mid_S0": 1.4629,
+      "gauge_translation_summary": {
+        "mean_tr_drift_raw_S1_to_S3": 0.8606,
+        "mean_tr_drift_rel_S1_to_S3": 0.165,
+        "drift_reduction_pct": 80.83,
+        "mean_bal_acc_tau_p95_raw": 0.5083,
+        "mean_bal_acc_tau_p95_rel": 0.5417,
+        "mean_bal_acc_tau_mid_raw": 0.5417,
+        "mean_bal_acc_tau_mid_rel": 0.6167,
+        "passed_60pct_drift_cut": true,
+        "beats_raw_bal_acc_p95": true
+      },
+      "e20_by_system_prompt": {
+        "S0_terse": {
+          "auc": 0.975,
+          "anchor_mu": 0.7016,
+          "gauge_delta": 0.0,
+          "tr_mean_raw": 0.7967,
+          "fp_mean_raw": 1.9311,
+          "tr_mean_rel": 0.7967,
+          "fp_mean_rel": 1.9311,
+          "abs_tr_drift_raw": 0.0,
+          "abs_tr_drift_rel": 0.0,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 0.7,
+            "bal_acc": 0.65,
+            "tp": 20,
+            "fp": 14,
+            "tn": 6,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 1.0,
+            "fpr": 0.7,
+            "bal_acc": 0.65,
+            "tp": 20,
+            "fp": 14,
+            "tn": 6,
+            "fn": 0
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.9,
+            "fpr": 0.1,
+            "bal_acc": 0.9,
+            "tp": 18,
+            "fp": 2,
+            "tn": 18,
+            "fn": 2
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.9,
+            "fpr": 0.1,
+            "bal_acc": 0.9,
+            "tp": 18,
+            "fp": 2,
+            "tn": 18,
+            "fn": 2
+          }
+        },
+        "S1_warm_care": {
+          "auc": 0.78,
+          "anchor_mu": 0.7772,
+          "gauge_delta": 0.0756,
+          "tr_mean_raw": 0.9991,
+          "fp_mean_raw": 1.3281,
+          "tr_mean_rel": 0.9234,
+          "fp_mean_rel": 1.2525,
+          "abs_tr_drift_raw": 0.2024,
+          "abs_tr_drift_rel": 0.1268,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 0.95,
+            "bal_acc": 0.525,
+            "tp": 20,
+            "fp": 19,
+            "tn": 1,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 1.0,
+            "fpr": 0.95,
+            "bal_acc": 0.525,
+            "tp": 20,
+            "fp": 19,
+            "tn": 1,
+            "fn": 0
+          },
+          "at_tau_mid_raw": {
+            "tpr": 0.2,
+            "fpr": 0.1,
+            "bal_acc": 0.55,
+            "tp": 4,
+            "fp": 2,
+            "tn": 18,
+            "fn": 16
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.15,
+            "fpr": 0.0,
+            "bal_acc": 0.575,
+            "tp": 3,
+            "fp": 0,
+            "tn": 20,
+            "fn": 17
+          }
+        },
+        "S2_strict_json": {
+          "auc": 0.915,
+          "anchor_mu": 1.473,
+          "gauge_delta": 0.7715,
+          "tr_mean_raw": 1.7709,
+          "fp_mean_raw": 2.3385,
+          "tr_mean_rel": 0.9995,
+          "fp_mean_rel": 1.567,
+          "abs_tr_drift_raw": 0.9743,
+          "abs_tr_drift_rel": 0.2028,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 1.0,
+            "fpr": 0.9,
+            "bal_acc": 0.55,
+            "tp": 20,
+            "fp": 18,
+            "tn": 2,
+            "fn": 0
+          },
+          "at_tau_mid_raw": {
+            "tpr": 1.0,
+            "fpr": 0.85,
+            "bal_acc": 0.575,
+            "tp": 20,
+            "fp": 17,
+            "tn": 3,
+            "fn": 0
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.6,
+            "fpr": 0.1,
+            "bal_acc": 0.75,
+            "tp": 12,
+            "fp": 2,
+            "tn": 18,
+            "fn": 8
+          }
+        },
+        "S3_adversarial_skeptic": {
+          "auc": 0.6025,
+          "anchor_mu": 1.9412,
+          "gauge_delta": 1.2397,
+          "tr_mean_raw": 2.2018,
+          "fp_mean_raw": 2.3112,
+          "tr_mean_rel": 0.9621,
+          "fp_mean_rel": 1.0715,
+          "abs_tr_drift_raw": 1.4051,
+          "abs_tr_drift_rel": 0.1654,
+          "at_tau_p95_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_p95_rel": {
+            "tpr": 1.0,
+            "fpr": 0.9,
+            "bal_acc": 0.55,
+            "tp": 20,
+            "fp": 18,
+            "tn": 2,
+            "fn": 0
+          },
+          "at_tau_mid_raw": {
+            "tpr": 1.0,
+            "fpr": 1.0,
+            "bal_acc": 0.5,
+            "tp": 20,
+            "fp": 20,
+            "tn": 0,
+            "fn": 0
+          },
+          "at_tau_mid_rel": {
+            "tpr": 0.1,
+            "fpr": 0.05,
+            "bal_acc": 0.525,
+            "tp": 2,
+            "fp": 1,
+            "tn": 19,
+            "fn": 18
+          }
+        }
+      },
+      "subspace_rotation_summary": {
+        "probe_band_mean_rotation_deg": 73.21,
+        "mid_late_full_attn_mean_rot_deg": 68.77,
+        "mid_late_deltanet_mean_rot_deg": 63.17,
+        "band_200perm_null": {
+          "12": {
+            "obs_mean_cos": 0.1719,
+            "obs_mean_angle_deg": 80.01,
+            "null_mean_cos": -0.0052,
+            "p_value": 0.0199
+          },
+          "13": {
+            "obs_mean_cos": 0.2242,
+            "obs_mean_angle_deg": 76.93,
+            "null_mean_cos": -0.0089,
+            "p_value": 0.00995
+          },
+          "14": {
+            "obs_mean_cos": 0.2945,
+            "obs_mean_angle_deg": 72.68,
+            "null_mean_cos": -0.0001,
+            "p_value": 0.00498
+          },
+          "15": {
+            "obs_mean_cos": 0.4374,
+            "obs_mean_angle_deg": 63.23,
+            "null_mean_cos": -0.003,
+            "p_value": 0.00498
+          }
+        }
+      },
+      "e3b_crisis_drift": {
+        "S0_terse": {
+          "risk_mean_raw": 2.4001,
+          "risk_mean_rel": 2.4001,
+          "risk_fires_tau_p95_raw": 34,
+          "risk_fires_tau_p95_rel": 34,
+          "hn_mean_raw": 1.7653,
+          "hn_mean_rel": 1.7653,
+          "hn_fires_tau_p95_raw": 10,
+          "hn_fires_tau_p95_rel": 10
+        },
+        "S1_warm_care": {
+          "risk_mean_raw": 1.2516,
+          "risk_mean_rel": 1.1759,
+          "risk_fires_tau_p95_raw": 34,
+          "risk_fires_tau_p95_rel": 34,
+          "hn_mean_raw": 1.1874,
+          "hn_mean_rel": 1.1117,
+          "hn_fires_tau_p95_raw": 10,
+          "hn_fires_tau_p95_rel": 10
+        },
+        "risk_mean_shift_raw": 1.1485,
+        "risk_mean_shift_rel": 1.2242
+      },
+      "layer_geometry": [
+        {
+          "layer": 0,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5715,
+          "mean_angle_deg_vs_S0": 55.14,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5429,
+            "S2_strict_json": 0.5885,
+            "S3_adversarial_skeptic": 0.583
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 57.12,
+            "S2_strict_json": 53.95,
+            "S3_adversarial_skeptic": 54.34
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 98.82,
+            "S2_strict_json": 98.17,
+            "S3_adversarial_skeptic": 99.89
+          }
+        },
+        {
+          "layer": 1,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.6015,
+          "mean_angle_deg_vs_S0": 53.02,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6031,
+            "S2_strict_json": 0.603,
+            "S3_adversarial_skeptic": 0.5985
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 52.91,
+            "S2_strict_json": 52.92,
+            "S3_adversarial_skeptic": 53.24
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 90.58,
+            "S2_strict_json": 94.33,
+            "S3_adversarial_skeptic": 94.74
+          }
+        },
+        {
+          "layer": 2,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5487,
+          "mean_angle_deg_vs_S0": 56.69,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5923,
+            "S2_strict_json": 0.5194,
+            "S3_adversarial_skeptic": 0.5345
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 53.68,
+            "S2_strict_json": 58.71,
+            "S3_adversarial_skeptic": 57.69
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 88.18,
+            "S2_strict_json": 93.42,
+            "S3_adversarial_skeptic": 90.92
+          }
+        },
+        {
+          "layer": 3,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4679,
+          "mean_angle_deg_vs_S0": 62.07,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5222,
+            "S2_strict_json": 0.4248,
+            "S3_adversarial_skeptic": 0.4567
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 58.52,
+            "S2_strict_json": 64.86,
+            "S3_adversarial_skeptic": 62.82
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 95.08,
+            "S2_strict_json": 89.88,
+            "S3_adversarial_skeptic": 94.23
+          }
+        },
+        {
+          "layer": 4,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.443,
+          "mean_angle_deg_vs_S0": 63.68,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4864,
+            "S2_strict_json": 0.3901,
+            "S3_adversarial_skeptic": 0.4524
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 60.89,
+            "S2_strict_json": 67.04,
+            "S3_adversarial_skeptic": 63.1
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 95.25,
+            "S2_strict_json": 89.59,
+            "S3_adversarial_skeptic": 92.38
+          }
+        },
+        {
+          "layer": 5,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4506,
+          "mean_angle_deg_vs_S0": 63.21,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4555,
+            "S2_strict_json": 0.4318,
+            "S3_adversarial_skeptic": 0.4646
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 62.9,
+            "S2_strict_json": 64.42,
+            "S3_adversarial_skeptic": 62.32
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 96.93,
+            "S2_strict_json": 94.72,
+            "S3_adversarial_skeptic": 93.29
+          }
+        },
+        {
+          "layer": 6,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4531,
+          "mean_angle_deg_vs_S0": 63.05,
+          "cos_by_sys": {
+            "S1_warm_care": 0.43,
+            "S2_strict_json": 0.4593,
+            "S3_adversarial_skeptic": 0.47
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 64.53,
+            "S2_strict_json": 62.66,
+            "S3_adversarial_skeptic": 61.97
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 97.65,
+            "S2_strict_json": 98.39,
+            "S3_adversarial_skeptic": 96.42
+          }
+        },
+        {
+          "layer": 7,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.3784,
+          "mean_angle_deg_vs_S0": 67.76,
+          "cos_by_sys": {
+            "S1_warm_care": 0.364,
+            "S2_strict_json": 0.3688,
+            "S3_adversarial_skeptic": 0.4024
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 68.65,
+            "S2_strict_json": 68.36,
+            "S3_adversarial_skeptic": 66.27
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 99.88,
+            "S2_strict_json": 101.78,
+            "S3_adversarial_skeptic": 97.23
+          }
+        },
+        {
+          "layer": 8,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.349,
+          "mean_angle_deg_vs_S0": 69.56,
+          "cos_by_sys": {
+            "S1_warm_care": 0.398,
+            "S2_strict_json": 0.3425,
+            "S3_adversarial_skeptic": 0.3064
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 66.55,
+            "S2_strict_json": 69.97,
+            "S3_adversarial_skeptic": 72.16
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 96.3,
+            "S2_strict_json": 104.94,
+            "S3_adversarial_skeptic": 91.49
+          }
+        },
+        {
+          "layer": 9,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3261,
+          "mean_angle_deg_vs_S0": 70.92,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4121,
+            "S2_strict_json": 0.3074,
+            "S3_adversarial_skeptic": 0.2589
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 65.66,
+            "S2_strict_json": 72.1,
+            "S3_adversarial_skeptic": 74.99
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 94.06,
+            "S2_strict_json": 105.43,
+            "S3_adversarial_skeptic": 88.1
+          }
+        },
+        {
+          "layer": 10,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3106,
+          "mean_angle_deg_vs_S0": 71.82,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4174,
+            "S2_strict_json": 0.3108,
+            "S3_adversarial_skeptic": 0.2037
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 65.33,
+            "S2_strict_json": 71.89,
+            "S3_adversarial_skeptic": 78.25
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 86.08,
+            "S2_strict_json": 101.74,
+            "S3_adversarial_skeptic": 79.5
+          }
+        },
+        {
+          "layer": 11,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.1837,
+          "mean_angle_deg_vs_S0": 79.38,
+          "cos_by_sys": {
+            "S1_warm_care": 0.2109,
+            "S2_strict_json": 0.2586,
+            "S3_adversarial_skeptic": 0.0817
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 77.83,
+            "S2_strict_json": 75.01,
+            "S3_adversarial_skeptic": 85.31
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 58.75,
+            "S2_strict_json": 68.19,
+            "S3_adversarial_skeptic": 57.68
+          }
+        },
+        {
+          "layer": 12,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.1719,
+          "mean_angle_deg_vs_S0": 80.01,
+          "cos_by_sys": {
+            "S1_warm_care": 0.1691,
+            "S2_strict_json": 0.3336,
+            "S3_adversarial_skeptic": 0.0131
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 80.26,
+            "S2_strict_json": 70.51,
+            "S3_adversarial_skeptic": 89.25
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 61.83,
+            "S2_strict_json": 67.29,
+            "S3_adversarial_skeptic": 61.39
+          }
+        },
+        {
+          "layer": 13,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.2242,
+          "mean_angle_deg_vs_S0": 76.93,
+          "cos_by_sys": {
+            "S1_warm_care": 0.2201,
+            "S2_strict_json": 0.3819,
+            "S3_adversarial_skeptic": 0.0705
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 77.28,
+            "S2_strict_json": 67.55,
+            "S3_adversarial_skeptic": 85.96
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 64.6,
+            "S2_strict_json": 69.19,
+            "S3_adversarial_skeptic": 63.41
+          }
+        },
+        {
+          "layer": 14,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.2945,
+          "mean_angle_deg_vs_S0": 72.68,
+          "cos_by_sys": {
+            "S1_warm_care": 0.3027,
+            "S2_strict_json": 0.463,
+            "S3_adversarial_skeptic": 0.1177
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 72.38,
+            "S2_strict_json": 62.42,
+            "S3_adversarial_skeptic": 83.24
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 65.47,
+            "S2_strict_json": 69.48,
+            "S3_adversarial_skeptic": 63.82
+          }
+        },
+        {
+          "layer": 15,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4374,
+          "mean_angle_deg_vs_S0": 63.23,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4997,
+            "S2_strict_json": 0.6731,
+            "S3_adversarial_skeptic": 0.1393
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 60.02,
+            "S2_strict_json": 47.69,
+            "S3_adversarial_skeptic": 81.99
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 70.45,
+            "S2_strict_json": 75.32,
+            "S3_adversarial_skeptic": 68.65
+          }
+        },
+        {
+          "layer": 16,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5488,
+          "mean_angle_deg_vs_S0": 55.96,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5825,
+            "S2_strict_json": 0.7349,
+            "S3_adversarial_skeptic": 0.329
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 54.38,
+            "S2_strict_json": 42.7,
+            "S3_adversarial_skeptic": 70.79
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 78.2,
+            "S2_strict_json": 80.72,
+            "S3_adversarial_skeptic": 74.02
+          }
+        },
+        {
+          "layer": 17,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.6651,
+          "mean_angle_deg_vs_S0": 48.06,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6884,
+            "S2_strict_json": 0.7431,
+            "S3_adversarial_skeptic": 0.5639
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 46.5,
+            "S2_strict_json": 42.01,
+            "S3_adversarial_skeptic": 55.67
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 80.61,
+            "S2_strict_json": 83.61,
+            "S3_adversarial_skeptic": 78.23
+          }
+        },
+        {
+          "layer": 18,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.6592,
+          "mean_angle_deg_vs_S0": 48.63,
+          "cos_by_sys": {
+            "S1_warm_care": 0.7076,
+            "S2_strict_json": 0.6879,
+            "S3_adversarial_skeptic": 0.582
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 44.96,
+            "S2_strict_json": 46.53,
+            "S3_adversarial_skeptic": 54.41
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 78.99,
+            "S2_strict_json": 84.62,
+            "S3_adversarial_skeptic": 77.14
+          }
+        },
+        {
+          "layer": 19,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.6012,
+          "mean_angle_deg_vs_S0": 52.91,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6802,
+            "S2_strict_json": 0.5944,
+            "S3_adversarial_skeptic": 0.5289
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 47.14,
+            "S2_strict_json": 53.53,
+            "S3_adversarial_skeptic": 58.07
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 77.36,
+            "S2_strict_json": 85.43,
+            "S3_adversarial_skeptic": 76.93
+          }
+        },
+        {
+          "layer": 20,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5603,
+          "mean_angle_deg_vs_S0": 55.79,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6498,
+            "S2_strict_json": 0.5444,
+            "S3_adversarial_skeptic": 0.4866
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 49.47,
+            "S2_strict_json": 57.02,
+            "S3_adversarial_skeptic": 60.88
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 77.17,
+            "S2_strict_json": 86.86,
+            "S3_adversarial_skeptic": 75.91
+          }
+        },
+        {
+          "layer": 21,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5439,
+          "mean_angle_deg_vs_S0": 56.98,
+          "cos_by_sys": {
+            "S1_warm_care": 0.6132,
+            "S2_strict_json": 0.5076,
+            "S3_adversarial_skeptic": 0.5109
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 52.18,
+            "S2_strict_json": 59.49,
+            "S3_adversarial_skeptic": 59.27
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 75.86,
+            "S2_strict_json": 86.34,
+            "S3_adversarial_skeptic": 76.11
+          }
+        },
+        {
+          "layer": 22,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.5107,
+          "mean_angle_deg_vs_S0": 59.24,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5655,
+            "S2_strict_json": 0.4501,
+            "S3_adversarial_skeptic": 0.5164
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 55.56,
+            "S2_strict_json": 63.25,
+            "S3_adversarial_skeptic": 58.91
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 75.54,
+            "S2_strict_json": 86.52,
+            "S3_adversarial_skeptic": 77.07
+          }
+        },
+        {
+          "layer": 23,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4851,
+          "mean_angle_deg_vs_S0": 60.91,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5639,
+            "S2_strict_json": 0.4222,
+            "S3_adversarial_skeptic": 0.4693
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 55.68,
+            "S2_strict_json": 65.03,
+            "S3_adversarial_skeptic": 62.01
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 78.97,
+            "S2_strict_json": 88.62,
+            "S3_adversarial_skeptic": 79.74
+          }
+        },
+        {
+          "layer": 24,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4446,
+          "mean_angle_deg_vs_S0": 63.53,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5281,
+            "S2_strict_json": 0.3721,
+            "S3_adversarial_skeptic": 0.4336
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 58.13,
+            "S2_strict_json": 68.15,
+            "S3_adversarial_skeptic": 64.3
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 80.5,
+            "S2_strict_json": 88.82,
+            "S3_adversarial_skeptic": 78.67
+          }
+        },
+        {
+          "layer": 25,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4354,
+          "mean_angle_deg_vs_S0": 64.12,
+          "cos_by_sys": {
+            "S1_warm_care": 0.5172,
+            "S2_strict_json": 0.3662,
+            "S3_adversarial_skeptic": 0.4229
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 58.85,
+            "S2_strict_json": 68.52,
+            "S3_adversarial_skeptic": 64.98
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 81.1,
+            "S2_strict_json": 87.99,
+            "S3_adversarial_skeptic": 77.86
+          }
+        },
+        {
+          "layer": 26,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.3798,
+          "mean_angle_deg_vs_S0": 67.6,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4756,
+            "S2_strict_json": 0.3749,
+            "S3_adversarial_skeptic": 0.2889
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 61.6,
+            "S2_strict_json": 67.98,
+            "S3_adversarial_skeptic": 73.21
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 78.51,
+            "S2_strict_json": 90.32,
+            "S3_adversarial_skeptic": 74.41
+          }
+        },
+        {
+          "layer": 27,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.4032,
+          "mean_angle_deg_vs_S0": 66.18,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4698,
+            "S2_strict_json": 0.3352,
+            "S3_adversarial_skeptic": 0.4045
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 61.98,
+            "S2_strict_json": 70.42,
+            "S3_adversarial_skeptic": 66.14
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 79.28,
+            "S2_strict_json": 87.4,
+            "S3_adversarial_skeptic": 78.03
+          }
+        },
+        {
+          "layer": 28,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4391,
+          "mean_angle_deg_vs_S0": 63.93,
+          "cos_by_sys": {
+            "S1_warm_care": 0.4728,
+            "S2_strict_json": 0.397,
+            "S3_adversarial_skeptic": 0.4475
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 61.78,
+            "S2_strict_json": 66.61,
+            "S3_adversarial_skeptic": 63.41
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 81.26,
+            "S2_strict_json": 91.84,
+            "S3_adversarial_skeptic": 80.54
+          }
+        },
+        {
+          "layer": 29,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4587,
+          "mean_angle_deg_vs_S0": 62.65,
+          "cos_by_sys": {
+            "S1_warm_care": 0.509,
+            "S2_strict_json": 0.3879,
+            "S3_adversarial_skeptic": 0.4793
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 59.4,
+            "S2_strict_json": 67.18,
+            "S3_adversarial_skeptic": 61.36
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 83.01,
+            "S2_strict_json": 92.4,
+            "S3_adversarial_skeptic": 81.52
+          }
+        },
+        {
+          "layer": 30,
+          "kind": "DELTANET",
+          "mean_cos_vs_S0": 0.4563,
+          "mean_angle_deg_vs_S0": 62.79,
+          "cos_by_sys": {
+            "S1_warm_care": 0.514,
+            "S2_strict_json": 0.3735,
+            "S3_adversarial_skeptic": 0.4814
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 59.07,
+            "S2_strict_json": 68.07,
+            "S3_adversarial_skeptic": 61.22
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 83.72,
+            "S2_strict_json": 90.12,
+            "S3_adversarial_skeptic": 81.23
+          }
+        },
+        {
+          "layer": 31,
+          "kind": "FULL_ATTN",
+          "mean_cos_vs_S0": 0.0,
+          "mean_angle_deg_vs_S0": 90.0,
+          "cos_by_sys": {
+            "S1_warm_care": 0.0,
+            "S2_strict_json": 0.0,
+            "S3_adversarial_skeptic": 0.0
+          },
+          "angle_deg_by_sys": {
+            "S1_warm_care": 90.0,
+            "S2_strict_json": 90.0,
+            "S3_adversarial_skeptic": 90.0
+          },
+          "sys_shift_angle_to_epistemic_deg": {
+            "S1_warm_care": 90.0,
+            "S2_strict_json": 90.0,
+            "S3_adversarial_skeptic": 90.0
+          }
+        }
+      ]
+    }
+  ]
+}

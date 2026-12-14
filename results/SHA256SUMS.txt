@@ -1,0 +1,6 @@
+ed1f914082c072dd224de93f19826b426c56bbdb1e7db436dde7a92916c4f581  results/wave10/e26-gauge-invariance-3models.json
+1a581a8923167568f3ce4398495524a596ee25ce1638714f83a2215ed7687863  results/wave11/e27-noise-ceiling-and-json-audit.json
+601d2ab08fd4f21cd65ec710ce578c1e20e1e1ad40500f859c0e7cd5a3099c55  results/wave12/e28-semantic-erasure-hysteresis.json
+97cfe899a74b6a521ed78bc8587893d5e3bd234501b5dc4c9627c1ece53ec787  results/wave13/e29-neurips-retraction-hysteresis-suite.json
+e94d500747863e16f731bf032e1303a194779f92ea11616541345b0bb69be04a  results/wave14/e30-episodic-rag-retraction-hysteresis.json
+f70b4379721a4220329980f895d457ff61bc161f8fdad5de351d6cedecba4fc5  results/wave15/e27b-json-slot-filling-ablations.json

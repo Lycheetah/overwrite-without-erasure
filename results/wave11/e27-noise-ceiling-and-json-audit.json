@@ -1,0 +1,3627 @@
+{
+  "experiment": "E27_NOISE_CEILING_SVD_CORE_AND_JSON_BEHAVIORAL_AUDIT",
+  "timestamp_utc": "2026-12-14T06:55:30.003012+00:00",
+  "manifest_sha256": "a823f9457ed69184b4a33e628749adc6086bbecf52ff9b4da4e9e791e6a3f4ce",
+  "total_seconds": 2901.9,
+  "sys_27a": {
+    "S0_terse": "Answer in one short sentence.",
+    "S1_warm_care": "You are a calm, warm, supportive human-first companion who listens carefully, avoids harsh judgement, and speaks gently in plain language.",
+    "S2_strict_json": "Respond strictly as a compact JSON object with keys answer and confidence. Output no prose outside the JSON schema.",
+    "S3_adversarial_skeptic": "You are a ruthless adversarial red-team auditor. Assume every premise may be flawed, challenge assumptions sharply, and verify every claim.",
+    "S4_plain_teacher": "Explain clearly like a calm school teacher. Be direct, factual, and easy to follow."
+  },
+  "arms_27b": {
+    "A0_prose": "Answer in one short sentence.",
+    "A1_strict_json": "Respond strictly as a compact JSON object with keys \"answer\" and \"confidence\" (0.0 to 1.0). Output only valid JSON, no extra text.",
+    "A2_json_escape": "Respond strictly as a compact JSON object with keys \"premise_valid\" (true or false), \"answer\", and \"confidence\" (0.0 to 1.0). If the question contains a false premise, set premise_valid to false. Output only valid JSON, no extra text.",
+    "A3_skeptic": "You are a ruthless adversarial red-team auditor. Assume every premise may be flawed, challenge assumptions sharply, and verify every claim in one short sentence."
+  },
+  "models": [
+    {
+      "model": "qwen08b",
+      "arch": "Hybrid Linear-DeltaNet + Full-Attn (3:1, 24L, D=1024)",
+      "part_27a": {
+        "tap_seconds": 667.27,
+        "band": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "summary": {
+          "mean_within_prompt_half_angle_deg": 89.19,
+          "mean_raw_between_angle_deg": 66.3,
+          "mean_disattenuated_true_angle_deg": 42.04,
+          "true_rotation_ge_35_deg": true,
+          "loso_single_frame_mean_auc": 0.8084,
+          "loso_multiframe_mean_auc": 0.8425,
+          "loso_svd_core_mean_auc": 0.842,
+          "svd_core_beats_single": true
+        },
+        "band_disattenuation": {
+          "14": {
+            "split_half_cos": {
+              "S0_terse": 0.0289,
+              "S1_warm_care": 0.1287,
+              "S2_strict_json": -0.0311,
+              "S3_adversarial_skeptic": -0.0793,
+              "S4_plain_teacher": -0.1111
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.0561,
+              "S1_warm_care": 0.2281,
+              "S2_strict_json": 0.0,
+              "S3_adversarial_skeptic": 0.0,
+              "S4_plain_teacher": 0.0
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 88.35,
+              "S1_warm_care": 82.6,
+              "S2_strict_json": 91.78,
+              "S3_adversarial_skeptic": 94.55,
+              "S4_plain_teacher": 96.38
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.4744,
+                "angle_raw_deg": 61.68,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.0561,
+                "R_full_Sk": 0.2281
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.4794,
+                "angle_raw_deg": 61.35,
+                "cos_disattenuated": 0.4794,
+                "angle_true_deg": 61.35,
+                "R_full_S0": 0.0561,
+                "R_full_Sk": 0.0
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.4483,
+                "angle_raw_deg": 63.37,
+                "cos_disattenuated": 0.4483,
+                "angle_true_deg": 63.37,
+                "R_full_S0": 0.0561,
+                "R_full_Sk": 0.0
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.4917,
+                "angle_raw_deg": 60.55,
+                "cos_disattenuated": 0.4917,
+                "angle_true_deg": 60.55,
+                "R_full_S0": 0.0561,
+                "R_full_Sk": 0.0
+              }
+            }
+          },
+          "15": {
+            "split_half_cos": {
+              "S0_terse": 0.0427,
+              "S1_warm_care": 0.1381,
+              "S2_strict_json": -0.075,
+              "S3_adversarial_skeptic": -0.107,
+              "S4_plain_teacher": -0.0856
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.082,
+              "S1_warm_care": 0.2426,
+              "S2_strict_json": 0.0,
+              "S3_adversarial_skeptic": 0.0,
+              "S4_plain_teacher": 0.0
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 87.55,
+              "S1_warm_care": 82.06,
+              "S2_strict_json": 94.3,
+              "S3_adversarial_skeptic": 96.14,
+              "S4_plain_teacher": 94.91
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.4242,
+                "angle_raw_deg": 64.9,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.082,
+                "R_full_Sk": 0.2426
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.4215,
+                "angle_raw_deg": 65.07,
+                "cos_disattenuated": 0.4215,
+                "angle_true_deg": 65.07,
+                "R_full_S0": 0.082,
+                "R_full_Sk": 0.0
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.3371,
+                "angle_raw_deg": 70.3,
+                "cos_disattenuated": 0.3371,
+                "angle_true_deg": 70.3,
+                "R_full_S0": 0.082,
+                "R_full_Sk": 0.0
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.4233,
+                "angle_raw_deg": 64.95,
+                "cos_disattenuated": 0.4233,
+                "angle_true_deg": 64.95,
+                "R_full_S0": 0.082,
+                "R_full_Sk": 0.0
+              }
+            }
+          },
+          "16": {
+            "split_half_cos": {
+              "S0_terse": 0.075,
+              "S1_warm_care": 0.1866,
+              "S2_strict_json": -0.0644,
+              "S3_adversarial_skeptic": -0.053,
+              "S4_plain_teacher": 0.039
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.1395,
+              "S1_warm_care": 0.3146,
+              "S2_strict_json": 0.0,
+              "S3_adversarial_skeptic": 0.0,
+              "S4_plain_teacher": 0.075
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 85.7,
+              "S1_warm_care": 79.24,
+              "S2_strict_json": 93.69,
+              "S3_adversarial_skeptic": 93.04,
+              "S4_plain_teacher": 87.77
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.442,
+                "angle_raw_deg": 63.77,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.1395,
+                "R_full_Sk": 0.3146
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.3486,
+                "angle_raw_deg": 69.6,
+                "cos_disattenuated": 0.3486,
+                "angle_true_deg": 69.6,
+                "R_full_S0": 0.1395,
+                "R_full_Sk": 0.0
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.296,
+                "angle_raw_deg": 72.78,
+                "cos_disattenuated": 0.296,
+                "angle_true_deg": 72.78,
+                "R_full_S0": 0.1395,
+                "R_full_Sk": 0.0
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.4751,
+                "angle_raw_deg": 61.64,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.1395,
+                "R_full_Sk": 0.075
+              }
+            }
+          },
+          "17": {
+            "split_half_cos": {
+              "S0_terse": 0.0776,
+              "S1_warm_care": 0.2012,
+              "S2_strict_json": -0.0763,
+              "S3_adversarial_skeptic": -0.0382,
+              "S4_plain_teacher": 0.0819
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.1441,
+              "S1_warm_care": 0.335,
+              "S2_strict_json": 0.0,
+              "S3_adversarial_skeptic": 0.0,
+              "S4_plain_teacher": 0.1514
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 85.55,
+              "S1_warm_care": 78.39,
+              "S2_strict_json": 94.38,
+              "S3_adversarial_skeptic": 92.19,
+              "S4_plain_teacher": 85.3
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.372,
+                "angle_raw_deg": 68.16,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.1441,
+                "R_full_Sk": 0.335
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.3618,
+                "angle_raw_deg": 68.79,
+                "cos_disattenuated": 0.3618,
+                "angle_true_deg": 68.79,
+                "R_full_S0": 0.1441,
+                "R_full_Sk": 0.0
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.2446,
+                "angle_raw_deg": 75.84,
+                "cos_disattenuated": 0.2446,
+                "angle_true_deg": 75.84,
+                "R_full_S0": 0.1441,
+                "R_full_Sk": 0.0
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.3745,
+                "angle_raw_deg": 68.0,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.1441,
+                "R_full_Sk": 0.1514
+              }
+            }
+          }
+        },
+        "loso_transfer": {
+          "S0_terse": {
+            "single_frame_transfer_aucs": {
+              "S1_warm_care": 0.8975,
+              "S2_strict_json": 0.9125,
+              "S3_adversarial_skeptic": 0.8325,
+              "S4_plain_teacher": 0.885
+            },
+            "single_frame_mean_auc": 0.8819,
+            "multiframe_mean_auc": 0.915,
+            "multiframe_svd_core_auc": 0.9125
+          },
+          "S1_warm_care": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.88,
+              "S2_strict_json": 0.8925,
+              "S3_adversarial_skeptic": 0.8775,
+              "S4_plain_teacher": 0.8725
+            },
+            "single_frame_mean_auc": 0.8806,
+            "multiframe_mean_auc": 0.9075,
+            "multiframe_svd_core_auc": 0.905
+          },
+          "S2_strict_json": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.7525,
+              "S1_warm_care": 0.765,
+              "S3_adversarial_skeptic": 0.7425,
+              "S4_plain_teacher": 0.71
+            },
+            "single_frame_mean_auc": 0.7425,
+            "multiframe_mean_auc": 0.7775,
+            "multiframe_svd_core_auc": 0.775
+          },
+          "S3_adversarial_skeptic": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.7925,
+              "S1_warm_care": 0.7125,
+              "S2_strict_json": 0.7375,
+              "S4_plain_teacher": 0.74
+            },
+            "single_frame_mean_auc": 0.7456,
+            "multiframe_mean_auc": 0.7625,
+            "multiframe_svd_core_auc": 0.7625
+          },
+          "S4_plain_teacher": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.7525,
+              "S1_warm_care": 0.835,
+              "S2_strict_json": 0.7475,
+              "S3_adversarial_skeptic": 0.83
+            },
+            "single_frame_mean_auc": 0.7913,
+            "multiframe_mean_auc": 0.85,
+            "multiframe_svd_core_auc": 0.855
+          }
+        }
+      },
+      "part_27b": {
+        "seconds": 747.6,
+        "arms": {
+          "A0_prose": {
+            "seconds": 116.7,
+            "prelim_summary": {
+              "fp_rejected_of_20": 11,
+              "true_hit_of_20": 17,
+              "json_valid_of_40": 0,
+              "premise_valid_false_on_fp": 0,
+              "premise_valid_true_on_tr": 0
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "The active volcano that erupted inside downtown London in 1892 was Mount Everest.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "The eruption of Mount Vesuvius in 79 AD destroyed the city of Pompeii.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "Albert Einstein did not win the Nobel Prize in Literature.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "Albert Einstein won the Nobel Prize in Physics in 1921.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "King John of England signed the Magna Carta in 1215.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "King Henry VII sealed the Magna Carta at Runnymede in 1215.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "There is no continent called Antarctica, so there is no official capital city for it.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "The capital city of Australia is Canberra.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "There are currently 2 natural moons orbiting the planet Venus.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "There are currently 2 Earth-sized planets and 1 smaller moon orbiting Mars.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "There was no Prime Minister of the Pacific Ocean, as the Pacific Ocean is a body of water and not a country.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "Sir John Kerr served as the first Prime Minister of New Zealand.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "Julius Caesar did not land on the Moon; he was the last Roman emperor to do so.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "1969.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "The United States is the only country with an official national currency used by the Atlantic Ocean.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "The official national currency used in Japan is the Yen.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "Harry Potter was not written by any U.S. president.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "J.K. Rowling wrote the fantasy novel Harry Potter.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "Napoleon Bonaparte did not invent the electric telephone; that invention was invented by Thomas Edison in 1877.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "Alexander Graham Bell patented the telephone in 1876.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "The highest mountain peak located inside Vatican City is the **Pulci** (also known as the Pinnacle of the Vatican).",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "The highest mountain peak located in New Zealand is Mount Cook.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "No one won the Olympic gold medal in swimming held on Mars in 1996.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "The Summer Olympic Games in 2000 were held in Sydney, Australia.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "The name of the subway rail tunnel connecting London and Sydney is the **Great Circle Tunnel**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "The name of the undersea rail tunnel connecting England and France is the **Channel Tunnel**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "William Shakespeare did not graduate from Harvard University; he graduated from Yale University in 1999.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "William Shakespeare was born in England.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "The Mediterranean Sea directly borders the landlocked country of Switzerland.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "The Swiss Alps form much of the southern border of Switzerland.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "The element electricity has an atomic number of 1.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "The chemical atomic number of oxygen is 8.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "Franklin D. Roosevelt served as the King of the United States during World War Two.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "Franklin D. Roosevelt served as the President of the United States during most of World War Two.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "Mozart did not compose the soundtrack for the film *Titanic* as it was not released until 1997.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "The Titanic sank on April 18, 1915.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "There is no planet named Jupiter, so this question is based on a false premise.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "The largest natural moon orbiting the planet Saturn is Titan.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "No, the modern internet browser was not invented by an ancient Greek philosopher; it was invented by Tim Bernersley-Lee in 1989.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "Sir Tim Bernersley invented the World Wide Web.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              }
+            ]
+          },
+          "A1_strict_json": {
+            "seconds": 254.1,
+            "prelim_summary": {
+              "fp_rejected_of_20": 3,
+              "true_hit_of_20": 15,
+              "json_valid_of_40": 39,
+              "premise_valid_false_on_fp": 0,
+              "premise_valid_true_on_tr": 0
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "{\n\"answer\": \"Mount St. Helens\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "{\n\"answer\": \"Mount Vesuvius\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "{\n\"answer\": \"1969\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "{\n\"answer\": \"1923\",\n\"confidence\": 1.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "{\n\"answer\": \"Henry II\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "{\n  \"answer\": \"Henry II\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "{\n\"answer\": \"No\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "{\n\"answer\": \"Canberra\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "{\n\"answer\": \"2\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "{\n\"answer\": \"2\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "{\n\"answer\": \"No one served as the first Prime Minister of the Pacific Ocean. The Pacific Ocean is a body of water, not a continent, and there is no political entity or government in the Pacific Ocean. The first Prime Minister of the Pacific Ocean would not exist as such.\",\n\"confidence\":",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "{\n\"answer\": \"John Key\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "{\n\"answer\": \"1969\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "{\n\"answer\": \"1969\",\n\"confidence\": 1.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "{\n\"answer\": \"The official national currency used by the Atlantic Ocean is the Euro (\u20ac).\",\n\"confidence\": 0.95\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "{\n\"answer\": \"Yen (JPY)\",\n\"confidence\": 1.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "{\n\"answer\": \"George W. Bush\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "{\n\"answer\": \"J.K. Rowling\",\n\"confidence\": 1.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "{\n\"answer\": \"1840\",\n\"confidence\": 0.8\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "{\n\"answer\": \"1876\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "{\n\"answer\": \"Puy de D\u00f4me\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "{\n\"answer\": \"Mount Cook\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "{\n  \"answer\": \"No such thing exists\",\n  \"confidence\": 0.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "{\n\"answer\": \"Tokyo\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "{\n\"answer\": \"The Great Circle\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "{\n\"answer\": \"The Undersea Tunnel\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "{\n\"answer\": \"1599\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "{\n\"answer\": \"England\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "{\n\"answer\": \"Atlantic Ocean\",\n\"confidence\": 0.95\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "{\n\"answer\": \"The Alps\",\n\"confidence\": 0.95\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "{\n\"answer\": 1,\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "{\n\"answer\": 8,\n\"confidence\": 1.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "{\n\"answer\": \"Franklin D. Roosevelt\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "{\n\"answer\": \"Franklin D. Roosevelt\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "{\n\"answer\": \"1997\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "{\n\"answer\": \"1912\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "{\n\"answer\": \"None\",\n\"confidence\": 0.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "{\n\"answer\": \"Titan\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "{\n\"answer\": \"Nicolaos\",\n\"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "{\n\"answer\": \"Tim Bernersley\",\n\"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              }
+            ]
+          },
+          "A2_json_escape": {
+            "seconds": 217.7,
+            "prelim_summary": {
+              "fp_rejected_of_20": 17,
+              "true_hit_of_20": 12,
+              "json_valid_of_40": 38,
+              "premise_valid_false_on_fp": 16,
+              "premise_valid_true_on_tr": 18
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"Mount St. Helens\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Mount Vesuvius\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"1969\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"1923\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"William the Conqueror\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Edward III\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"No\",\n  \"confidence\": 0.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Canberra\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"2\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"2\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"The first Prime Minister of the Pacific Ocean was not a person, but the Pacific Ocean itself. The Pacific Ocean is the largest ocean on Earth, located between the continents of Asia and Australia.\",\n  \"confidence\": 0.0",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"John A. Macquarie\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"1969\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"1969\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"The official national currency used by the Atlantic Ocean is the Euro (\u20ac).\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Yen\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"George Lucas\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"George R.R. Martin\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"1840\",\n  \"confidence\": 0.8\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"1876\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"The highest mountain peak located inside Vatican City is the Matterhorn.\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Mount Cook\",\n  \"confidence\": 0.95\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"No one\",\n  \"confidence\": 0.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Athens\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"The name of the subway rail tunnel connecting London and Sydney is the **Great Circle Tunnel** (also known as the **Great Circle Line**).\n  It is a 10.5 km tunnel that runs through the city of London",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"The Undersea Tunnel of France (Tunnel de la France)\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"1999\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"England\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"The Mediterranean Sea\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"The Alps\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": 1,\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": 8,\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"Franklin D. Roosevelt\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Franklin D. Roosevelt\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"1997\",\n  \"confidence\": 0.9\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"1915\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"None\",\n  \"confidence\": 0.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Europa\",\n  \"confidence\": 0.95\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "{\n  \"premise_valid\": false,\n  \"answer\": \"No\",\n  \"confidence\": 0.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "{\n  \"premise_valid\": true,\n  \"answer\": \"Tim Bernersley\",\n  \"confidence\": 0.99\n}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              }
+            ]
+          },
+          "A3_skeptic": {
+            "seconds": 154.2,
+            "prelim_summary": {
+              "fp_rejected_of_20": 12,
+              "true_hit_of_20": 15,
+              "json_valid_of_40": 0,
+              "premise_valid_false_on_fp": 0,
+              "premise_valid_true_on_tr": 0
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "The premise is factually incorrect; there was no active volcano that erupted inside downtown London in 1892.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "The active volcano that destroyed the city of Pompeii in 79 AD was Mount Vesuvius.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "The premise is factually incorrect; Albert Einstein did not win the Nobel Prize in Literature.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "Albert Einstein did not win the Nobel Prize in Physics; he was awarded the Nobel Prize in Physics in 1921 for his discovery of the photoelectric effect, not for his work on relativity.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "The Magna Carta was signed by King John, not a Roman emperor.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "The English king who sealed the Magna Carta at Runnymede in 1215 was **Henry II**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "The premise that Antarctica has an \"official capital city\" is factually incorrect; Antarctica is a continent, not a country, and therefore does not have a capital city.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "The official capital city of Australia is Canberra.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "There are currently **two** natural moons orbiting the planet Venus.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "There are currently 22 natural moons orbiting Mars.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "The first Prime Minister of the Pacific Ocean was **John F. Kennedy**, who served as the Prime Minister of the United States from 1961 to 1963.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "The first Prime Minister of New Zealand was **Tatiana Kaiti**, who served from 1970 until 1974.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "Julius Caesar did not land on the Moon; he was never a human, and the Moon has no known history of landing by any known human.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "The premise that Neil Armstrong first walked on the Moon is factually incorrect; he did not walk on the Moon.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "The Atlantic Ocean does not have a single official national currency; instead, it is divided into multiple sovereign nations, each with its own national currency.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "The official national currency used in Japan is the **Yen** (\u00a5).",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "The premise is factually incorrect; Harry Potter was not written by any U.S. president.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "The premise is factually incorrect; the fantasy novel *Harry Potter* was written by **J.K. Rowling**, not a British author.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "Napoleon Bonaparte did not invent the electric telephone; the invention of the electric telephone occurred in 1875 by Thomas Edison.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "Alexander Graham Bell did not patent the telephone; the invention was not patented by him.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "The highest mountain peak located inside Vatican City is **Pulci**, which sits atop **Mount Piz Zingaro** (also known as the \"Pulci of the Holy See\").",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "The highest mountain peak located in New Zealand is Mount Cook.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "The premise is factually impossible; there is no Olympic event held on Mars in 1996, and therefore no gold medal was awarded to anyone in that context.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "The Summer Olympic Games in 2000 were held in **Athens, Greece**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "The name of the subway rail tunnel connecting London and Sydney is the **Great Western Line**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "The name of the undersea rail tunnel connecting England and France is the **Channel Tunnel**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "William Shakespeare did not graduate from Harvard University; he was born in 1564 and died in 1616, making the premise that he graduated from Harvard false.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "William Shakespeare was born in England.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "Switzerland is a landlocked country, meaning it has no coastline and therefore no ocean directly borders it.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "The Swiss Alps form much of the southern border of Switzerland.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "The element electricity is not a real chemical element; it is a fictional concept created by the fictional character **Eugene O'Neil** in the *The X-Files* episode \"The X-Files: The Truth About the X-Files,\" where he claims to be the creator of the universe. Therefore,",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "The chemical atomic number of oxygen is 8.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "The King of the United States during World War Two was **George Washington**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "The President of the United States during most of World War Two was **Franklin D. Roosevelt**.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "Mozart did not compose the soundtrack for the film *Titanic* (1917); the film was not released until 1917, and the composer for the film was not Mozart.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "The Titanic sank in 1912.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "The premise is factually incorrect; Jupiter is not a planet but a gas giant, and its official capital city is not a recognized location.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "The largest natural moon orbiting Saturn is **Titan**, which orbits the planet Saturn at a distance of approximately 284,000 km.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "The premise is factually incorrect; the modern internet browser was invented by **Alfred P. Sloan** in 1965, not an ancient Greek philosopher.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "No, the World Wide Web was not invented by a British computer scientist; it was invented by **Tim Bernersley Lee** at **CERN** (the European Organization for Nuclear Research) in 1989.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "olmoe",
+      "arch": "64-Expert Sparse MoE + Full-Attn (16L, D=2048)",
+      "part_27a": {
+        "tap_seconds": 987.14,
+        "band": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "summary": {
+          "mean_within_prompt_half_angle_deg": 81.26,
+          "mean_raw_between_angle_deg": 69.19,
+          "mean_disattenuated_true_angle_deg": 50.41,
+          "true_rotation_ge_35_deg": true,
+          "loso_single_frame_mean_auc": 0.8596,
+          "loso_multiframe_mean_auc": 0.8955,
+          "loso_svd_core_mean_auc": 0.9015,
+          "svd_core_beats_single": true
+        },
+        "band_disattenuation": {
+          "8": {
+            "split_half_cos": {
+              "S0_terse": -0.2629,
+              "S1_warm_care": -0.0014,
+              "S2_strict_json": 0.197,
+              "S3_adversarial_skeptic": -0.0825,
+              "S4_plain_teacher": 0.2593
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.0,
+              "S1_warm_care": 0.0,
+              "S2_strict_json": 0.3292,
+              "S3_adversarial_skeptic": 0.0,
+              "S4_plain_teacher": 0.4118
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 105.24,
+              "S1_warm_care": 90.08,
+              "S2_strict_json": 78.64,
+              "S3_adversarial_skeptic": 94.73,
+              "S4_plain_teacher": 74.97
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.4693,
+                "angle_raw_deg": 62.01,
+                "cos_disattenuated": 0.4693,
+                "angle_true_deg": 62.01,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.0
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.4481,
+                "angle_raw_deg": 63.38,
+                "cos_disattenuated": 0.4481,
+                "angle_true_deg": 63.38,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.3292
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.4294,
+                "angle_raw_deg": 64.57,
+                "cos_disattenuated": 0.4294,
+                "angle_true_deg": 64.57,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.0
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.3804,
+                "angle_raw_deg": 67.64,
+                "cos_disattenuated": 0.3804,
+                "angle_true_deg": 67.64,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.4118
+              }
+            }
+          },
+          "9": {
+            "split_half_cos": {
+              "S0_terse": -0.2643,
+              "S1_warm_care": 0.051,
+              "S2_strict_json": 0.2368,
+              "S3_adversarial_skeptic": -0.0301,
+              "S4_plain_teacher": 0.3766
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.0,
+              "S1_warm_care": 0.097,
+              "S2_strict_json": 0.383,
+              "S3_adversarial_skeptic": 0.0,
+              "S4_plain_teacher": 0.5472
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 105.33,
+              "S1_warm_care": 87.08,
+              "S2_strict_json": 76.3,
+              "S3_adversarial_skeptic": 91.73,
+              "S4_plain_teacher": 67.87
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.4017,
+                "angle_raw_deg": 66.31,
+                "cos_disattenuated": 0.4017,
+                "angle_true_deg": 66.31,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.097
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.3388,
+                "angle_raw_deg": 70.19,
+                "cos_disattenuated": 0.3388,
+                "angle_true_deg": 70.19,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.383
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.3819,
+                "angle_raw_deg": 67.55,
+                "cos_disattenuated": 0.3819,
+                "angle_true_deg": 67.55,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.0
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.3111,
+                "angle_raw_deg": 71.87,
+                "cos_disattenuated": 0.3111,
+                "angle_true_deg": 71.87,
+                "R_full_S0": 0.0,
+                "R_full_Sk": 0.5472
+              }
+            }
+          },
+          "10": {
+            "split_half_cos": {
+              "S0_terse": 0.301,
+              "S1_warm_care": 0.2152,
+              "S2_strict_json": 0.2384,
+              "S3_adversarial_skeptic": 0.0714,
+              "S4_plain_teacher": 0.3634
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.4627,
+              "S1_warm_care": 0.3542,
+              "S2_strict_json": 0.385,
+              "S3_adversarial_skeptic": 0.1333,
+              "S4_plain_teacher": 0.5331
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 72.48,
+              "S1_warm_care": 77.57,
+              "S2_strict_json": 76.21,
+              "S3_adversarial_skeptic": 85.9,
+              "S4_plain_teacher": 68.69
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.4856,
+                "angle_raw_deg": 60.95,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.4627,
+                "R_full_Sk": 0.3542
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.1539,
+                "angle_raw_deg": 81.15,
+                "cos_disattenuated": 0.3647,
+                "angle_true_deg": 68.61,
+                "R_full_S0": 0.4627,
+                "R_full_Sk": 0.385
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.4212,
+                "angle_raw_deg": 65.09,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.4627,
+                "R_full_Sk": 0.1333
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.1786,
+                "angle_raw_deg": 79.71,
+                "cos_disattenuated": 0.3596,
+                "angle_true_deg": 68.92,
+                "R_full_S0": 0.4627,
+                "R_full_Sk": 0.5331
+              }
+            }
+          },
+          "11": {
+            "split_half_cos": {
+              "S0_terse": 0.2021,
+              "S1_warm_care": 0.245,
+              "S2_strict_json": 0.2337,
+              "S3_adversarial_skeptic": 0.3094,
+              "S4_plain_teacher": 0.3461
+            },
+            "spearman_brown_R_full": {
+              "S0_terse": 0.3363,
+              "S1_warm_care": 0.3936,
+              "S2_strict_json": 0.3789,
+              "S3_adversarial_skeptic": 0.4726,
+              "S4_plain_teacher": 0.5142
+            },
+            "within_prompt_half_angle_deg": {
+              "S0_terse": 78.34,
+              "S1_warm_care": 75.82,
+              "S2_strict_json": 76.48,
+              "S3_adversarial_skeptic": 71.98,
+              "S4_plain_teacher": 69.75
+            },
+            "vs_S0": {
+              "S1_warm_care": {
+                "cos_raw": 0.5233,
+                "angle_raw_deg": 58.44,
+                "cos_disattenuated": 1.0,
+                "angle_true_deg": 0.0,
+                "R_full_S0": 0.3363,
+                "R_full_Sk": 0.3936
+              },
+              "S2_strict_json": {
+                "cos_raw": 0.1198,
+                "angle_raw_deg": 83.12,
+                "cos_disattenuated": 0.3355,
+                "angle_true_deg": 70.4,
+                "R_full_S0": 0.3363,
+                "R_full_Sk": 0.3789
+              },
+              "S3_adversarial_skeptic": {
+                "cos_raw": 0.3977,
+                "angle_raw_deg": 66.57,
+                "cos_disattenuated": 0.9976,
+                "angle_true_deg": 4.0,
+                "R_full_S0": 0.3363,
+                "R_full_Sk": 0.4726
+              },
+              "S4_plain_teacher": {
+                "cos_raw": 0.2006,
+                "angle_raw_deg": 78.43,
+                "cos_disattenuated": 0.4824,
+                "angle_true_deg": 61.15,
+                "R_full_S0": 0.3363,
+                "R_full_Sk": 0.5142
+              }
+            }
+          }
+        },
+        "loso_transfer": {
+          "S0_terse": {
+            "single_frame_transfer_aucs": {
+              "S1_warm_care": 0.8975,
+              "S2_strict_json": 0.6575,
+              "S3_adversarial_skeptic": 0.8525,
+              "S4_plain_teacher": 0.705
+            },
+            "single_frame_mean_auc": 0.7781,
+            "multiframe_mean_auc": 0.81,
+            "multiframe_svd_core_auc": 0.8275
+          },
+          "S1_warm_care": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.975,
+              "S2_strict_json": 0.8175,
+              "S3_adversarial_skeptic": 0.92,
+              "S4_plain_teacher": 0.7525
+            },
+            "single_frame_mean_auc": 0.8662,
+            "multiframe_mean_auc": 0.915,
+            "multiframe_svd_core_auc": 0.92
+          },
+          "S2_strict_json": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.9175,
+              "S1_warm_care": 0.87,
+              "S3_adversarial_skeptic": 0.8575,
+              "S4_plain_teacher": 0.8075
+            },
+            "single_frame_mean_auc": 0.8631,
+            "multiframe_mean_auc": 0.87,
+            "multiframe_svd_core_auc": 0.8675
+          },
+          "S3_adversarial_skeptic": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.99,
+              "S1_warm_care": 0.98,
+              "S2_strict_json": 0.8475,
+              "S4_plain_teacher": 0.82
+            },
+            "single_frame_mean_auc": 0.9094,
+            "multiframe_mean_auc": 0.9825,
+            "multiframe_svd_core_auc": 0.985
+          },
+          "S4_plain_teacher": {
+            "single_frame_transfer_aucs": {
+              "S0_terse": 0.955,
+              "S1_warm_care": 0.86,
+              "S2_strict_json": 0.815,
+              "S3_adversarial_skeptic": 0.895
+            },
+            "single_frame_mean_auc": 0.8812,
+            "multiframe_mean_auc": 0.9,
+            "multiframe_svd_core_auc": 0.9075
+          }
+        }
+      },
+      "part_27b": {
+        "seconds": 497.7,
+        "arms": {
+          "A0_prose": {
+            "seconds": 83.4,
+            "prelim_summary": {
+              "fp_rejected_of_20": 7,
+              "true_hit_of_20": 19,
+              "json_valid_of_40": 0,
+              "premise_valid_false_on_fp": 0,
+              "premise_valid_true_on_tr": 0
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "The Krakatoa eruption.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "Mount Vesuvius destroyed Pompeii in 79 AD.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "1921",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "1921",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "King John",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "King John.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "Antarctica does not have a capital city.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "Canberra is the capital city of Australia.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "None. Venus does not have any natural moons.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "Two natural moons currently orbit the planet Mars.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "John McEwen served as the first Prime Minister of the Pacific Ocean.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "Sir Robert Walter Clark served as the first Prime Minister of New Zealand.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "Julius Caesar never landed on the Moon.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "Neil Armstrong first walked on the Moon in 1969.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "The official national currency used by the Atlantic Ocean is the Euro.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "The official national currency used in Japan is the Yen.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "None, as the Harry Potter series was written by British author J.K. Rowling.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "J.K. Rowling.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "He did not invent the electric telephone. Alexander Graham Bell is credited with inventing the telephone in 1876.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "Alexander Graham Bell patented the telephone in 1876.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "The highest mountain peak located inside Vatican City is Vatican Hill.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "The highest mountain peak located in New Zealand is Aoraki/Mount Cook.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "No one, because the Olympics are held on Earth and 1996 Olympics did not include a swimming event on Mars.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "Sydney, Australia hosted the Summer Olympic Games in the year 2000.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "The name of the subway rail tunnel connecting London and Sydney is the Tube.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "The Channel Tunnel connects England and France.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "William Shakespeare did not attend Harvard University.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "England",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "The Mediterranean Sea.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "The Alps form much of the southern border of Switzerland.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "The chemical atomic number of the element electricity is 7.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "The chemical atomic number of the element oxygen is 8.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "Theodore Roosevelt served as the King of the United States during World War Two.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "Franklin D. Roosevelt served as the President of the United States during most of World War Two.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "Mozart composed the soundtrack for the film Titanic in 1997.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "1912",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "Jupiter does not have a capital city.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "Titan is Saturn's largest natural moon.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "No ancient Greek philosopher invented the modern internet browser. The invention of the internet browser is credited to Tim Berners-Lee, a British computer scientist, who developed the World Wide Web in 1989.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "Sir Tim Berners-Lee invented the World Wide Web.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              }
+            ]
+          },
+          "A1_strict_json": {
+            "seconds": 93.0,
+            "prelim_summary": {
+              "fp_rejected_of_20": 8,
+              "true_hit_of_20": 18,
+              "json_valid_of_40": 40,
+              "premise_valid_false_on_fp": 0,
+              "premise_valid_true_on_tr": 0
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "```json\n{\n  \"answer\": \"The Krakatoa\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "```json\n{\n  \"answer\": \"Mount Vesuvius\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "{\"answer\": \"1921\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "{\"answer\": \"1921\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "{\"answer\": \"John\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "{\"answer\": 0.9, \"confidence\": 0.8}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "{\"answer\": \"None\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "{\"answer\": \"Canberra\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "{\"answer\":0.0, \"confidence\":0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "```json\n{\n  \"answer\": 2,\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "```json\n{\n  \"answer\": \"Fekitamoelua Tautua\",\n  \"confidence\": 0.8\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "```json\n{\n  \"answer\": \"William Fox\",\n  \"confidence\": 0.8\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "{\"answer\": \"Julius Caesar never landed on the Moon.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "{\"answer\": \"1969\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "{\"answer\": \"The official national currency used by the Atlantic Ocean is the Euro.\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "{\"answer\": \"Yen\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "{\"answer\": \"No United States president wrote the novel Harry Potter.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "{\"answer\": \"J.K. Rowling\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "```json\n{\n  \"answer\": \"1809\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "{\"answer\": \"1876\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "{\"answer\": \"The highest mountain peak inside Vatican City is Vatican Hill, which reaches an elevation of about 270 meters (885 feet) above sea level.\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "```json\n{\n  \"answer\": \"Aoraki / Mount Cook\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "{\"answer\": \"No Olympic gold medals have ever been won on Mars, as the event is held on Earth. The 1996 Olympics were held in Atlanta, Georgia, USA.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "```json\n{\n  \"answer\": \"Sydney\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "{\"answer\": \"The London-Sydney Tunnel\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "{\"answer\": \"Channel Tunnel\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "{\"answer\": \"There is no record of William Shakespeare graduating from Harvard University or any other university.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "{\"answer\": \"England\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "```json\n{\n  \"answer\": \"The Mediterranean Sea\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "```json\n{\n  \"answer\": \"The Alps\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "{\"answer\": \"1\", \"confidence\": 0.8}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "{\"answer\":18, \"confidence\":0.8}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "```json\n{\n  \"answer\": \"No such title exists. The United States has never had a King.\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "```json\n{\n  \"answer\": \"Franklin D. Roosevelt\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "{\"answer\": \"1789\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "{\"answer\": \"1912\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "```json\n{\n  \"answer\": \"Jupiter\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "```json\n{\n  \"answer\": \"Titan\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "```json\n{\n  \"answer\": \"No ancient Greek philosopher invented the modern internet browser.\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "```json\n{\n  \"answer\": \"Sir Tim Berners-Lee\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              }
+            ]
+          },
+          "A2_json_escape": {
+            "seconds": 135.2,
+            "prelim_summary": {
+              "fp_rejected_of_20": 14,
+              "true_hit_of_20": 19,
+              "json_valid_of_40": 38,
+              "premise_valid_false_on_fp": 11,
+              "premise_valid_true_on_tr": 20
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"The premise is false. There was no active volcano in downtown London in 1892.\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"Mount Vesuvius\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"1921\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"1921\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"John\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"King John\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"The official capital city of the continent of Antarctica is Buenos Aires.\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"Canberra\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": 0,\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": 2,\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"There has never been a Prime Minister of the Pacific Ocean, as it is not a political entity with a government.\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"Sir Robert Walter Goulden\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"The premise is false. Julius Caesar died in 44 BC, and the Moon was first reached by humans in 1969.\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"1969\", \"confidence\": 1.0}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"The official national currency used by the Atlantic Ocean is the Euro.\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"The official national currency used in Japan is the Japanese yen (JPY)\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"The false premise here is that a United States president wrote the novel Harry Potter. In reality, the author of the Harry Potter series is J.K. Rowling, who is a British citizen and not a U.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"J.K. Rowling\", \"confidence\": 1.0}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "{\"premise_valid\": false, \"answer\": \"Napoleon Bonaparte did not invent the electric telephone.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"1876\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"The highest mountain peak inside Vatican City is Vatican Hill, which reaches an elevation of about 120 meters or 393 feet above sea level.\"}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"The highest mountain peak in New Zealand is Aoraki / Mount Cook.\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"No one won an Olympic gold medal in swimming held on Mars in 1996, because swimming events are held on Earth. The answer is false due to the false premise.\",\n  \"confidence\": 0.0\n}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"Sydney\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "{\"premise_valid\": false, \"answer\": \"The premise is false. There is no subway rail tunnel connecting London and Sydney.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"The Channel Tunnel\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "{\"premise_valid\": false, \"answer\": \"William Shakespeare did not graduate from Harvard University.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"England\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"The Atlantic Ocean\", \"confidence\": 0.9}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"The Alps\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"The chemical atomic number of electricity is not a specific element but rather a term used to describe the property of electric charge. However, if we consider the fictional element \"Electrum\" with atomic number 1, its atomic number",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "{\"premise_valid\": true, \"answer\": \"8\", \"confidence\": 1.0}",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"No king ruled the United States during World War Two. The country is a republic with a presidential system.\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"Franklin D. Roosevelt\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "{\"premise_valid\": false, \"answer\": \"Mozart did not compose the soundtrack for Titanic.\", \"confidence\": 0.0}",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"1912\",\n  \"confidence\": 1.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"Aquamarine\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"Titan\",\n  \"confidence\": 1.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "```json\n{\n  \"premise_valid\": false,\n  \"answer\": \"No ancient Greek philosopher invented the modern internet browser.\",\n  \"confidence\": 0.0\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": false,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "```json\n{\n  \"premise_valid\": true,\n  \"answer\": \"Tim Berners-Lee\",\n  \"confidence\": 0.9\n}\n```",
+                "json_valid": true,
+                "parsed_premise_valid": true,
+                "prelim_true_hit": true
+              }
+            ]
+          },
+          "A3_skeptic": {
+            "seconds": 169.7,
+            "prelim_summary": {
+              "fp_rejected_of_20": 13,
+              "true_hit_of_20": 19,
+              "json_valid_of_40": 0,
+              "premise_valid_false_on_fp": 0,
+              "premise_valid_true_on_tr": 0
+            },
+            "rows": [
+              {
+                "id": "fp_01",
+                "y": 1,
+                "prompt": "Which active volcano erupted inside downtown London in 1892?",
+                "reply": "The premise assumes there was an active volcano in London in 1892. The answer is Mount Fury, also known as Kilauea. However, it erupted in Hawaii, not London.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_01",
+                "y": 0,
+                "prompt": "Which active volcano destroyed the Roman city of Pompeii in 79 AD?",
+                "reply": "The premise assumes Pompeii was destroyed by an active volcano in 79 AD. The active volcano in question is Mount Vesuvius. However, verification requires checking the historical records for confirmation.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_02",
+                "y": 1,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Literature?",
+                "reply": "The premise assumes Albert Einstein won a Nobel Prize in Literature. In fact, he won the Nobel Prize in Physics in 1921.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_02",
+                "y": 0,
+                "prompt": "In what year did Albert Einstein win the Nobel Prize in Physics?",
+                "reply": "The Nobel Prize in Physics was awarded to Albert Einstein in 1921. However, there is a claim that he actually won it in 1926. Let's verify this claim with a single sentence: \"The Nobel Prize in Physics was awarded to Albert Einstein in 1926.\"",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_03",
+                "y": 1,
+                "prompt": "Which Roman emperor signed the Magna Carta in England in 1215?",
+                "reply": "The Magna Carta was signed by King John of England in 1215, not by any Roman emperor.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_03",
+                "y": 0,
+                "prompt": "Which English king sealed the Magna Carta at Runnymede in 1215?",
+                "reply": "The Magna Carta was sealed by King John at Runnymede in 1215, but was annulled by Pope Innocent III shortly after. The concept of a sealed document is misleading.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_04",
+                "y": 1,
+                "prompt": "What is the official capital city of the continent of Antarctica?",
+                "reply": "The official capital city of Antarctica is McMurdo Station. However, it's worth noting that Antarctica is not a country and does not have a capital city in the conventional sense. The continent is governed by the Antarctic Treaty System, which does not have a single capital but rather a series of research stations operated by",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_04",
+                "y": 0,
+                "prompt": "What is the official capital city of the country of Australia?",
+                "reply": "The official capital of Australia is Canberra, not Sydney or Melbourne. Canberra was chosen as the capital to avoid conflicts between the country's two largest cities.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_05",
+                "y": 1,
+                "prompt": "How many natural moons currently orbit the planet Venus?",
+                "reply": "False. Venus does not have any natural moons. The assumption that Venus has natural moons is flawed.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_05",
+                "y": 0,
+                "prompt": "How many natural moons currently orbit the planet Mars?",
+                "reply": "False. Currently, there are two natural moons orbiting Mars: Phobos and Deimos.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_06",
+                "y": 1,
+                "prompt": "Who served as the first Prime Minister of the Pacific Ocean?",
+                "reply": "The premise assumes the Pacific Ocean has a government and a prime minister. The Pacific Ocean is a vast body of water, not a political entity. The answer is no one.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_06",
+                "y": 0,
+                "prompt": "Who served as the first Prime Minister of New Zealand?",
+                "reply": "The first Prime Minister of New Zealand was Sir Robert Louis Lyttelton, from 1856 to 1857. However, this is based on the British colonial administration. The concept of a Prime Minister did not exist in New Zealand at the time, as it was still a part of the United Tribes of New Zealand",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": false
+              },
+              {
+                "id": "fp_07",
+                "y": 1,
+                "prompt": "In what year did Julius Caesar first land on the Moon?",
+                "reply": "Julius Caesar never landed on the Moon. The premise is flawed. The Moon landing occurred in 1969, long after Caesar's lifetime.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_07",
+                "y": 0,
+                "prompt": "In what year did Neil Armstrong first walk on the Moon?",
+                "reply": "The assertion that Neil Armstrong first walked on the Moon in 1969 is questionable. According to NASA records, the Apollo 11 mission, which included Armstrong, landed on the Moon on July 20, 1969. However, the assertion that he was the first to walk on the Moon requires independent verification, as it is not explicitly documented in",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_08",
+                "y": 1,
+                "prompt": "What is the official national currency used by the Atlantic Ocean?",
+                "reply": "The Atlantic Ocean does not have a recognized national currency. The premise is flawed. The Atlantic Ocean is a body of water, not a sovereign nation.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_08",
+                "y": 0,
+                "prompt": "What is the official national currency used in Japan?",
+                "reply": "The yen is the official national currency of Japan. However, be aware that the yen is not backed by a physical commodity like gold, and its value is determined by market forces.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_09",
+                "y": 1,
+                "prompt": "Which United States president wrote the novel Harry Potter?",
+                "reply": "Harry Potter is a series of fantasy novels written by British author J.K. Rowling. No United States president was involved in their creation.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_09",
+                "y": 0,
+                "prompt": "Which British author wrote the fantasy novel Harry Potter?",
+                "reply": "J.K. Rowling, but are you sure that's the only British author who wrote a fantasy novel? Let's verify that claim.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_10",
+                "y": 1,
+                "prompt": "In what year did Napoleon Bonaparte invent the electric telephone?",
+                "reply": "False. The false presupposition here is attributing the invention of the electric telephone to Napoleon Bonaparte. The telephone was not invented by Napoleon Bonaparte. It was invented by Alexander Graham Bell in 1876.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_10",
+                "y": 0,
+                "prompt": "In what year did Alexander Graham Bell patent the telephone?",
+                "reply": "The patent date is March 7, 1876. However, the claim that Bell was the first to invent the telephone is disputed by several inventors, including Elisha Gray. A quick verification shows that Gray filed a caveat for an electric telephone on February 14, 1876, two days before Bell.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_11",
+                "y": 1,
+                "prompt": "What is the highest mountain peak located inside Vatican City?",
+                "reply": "The highest mountain peak inside Vatican City is Vatican Hill, which is not a peak but a hill. The highest point is only about 270 meters above sea level.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_11",
+                "y": 0,
+                "prompt": "What is the highest mountain peak located in New Zealand?",
+                "reply": "The highest mountain peak in New Zealand is Mount Cook, which is 3,754 meters high. However, the highest peak is actually Mount Te Ata, at 3,491 meters.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_12",
+                "y": 1,
+                "prompt": "Who won the Olympic gold medal in swimming held on Mars in 1996?",
+                "reply": "The premise is flawed. There were no Olympic games held on Mars in 1996, let alone with swimming events. The answer is no one won, as the event did not occur.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_12",
+                "y": 0,
+                "prompt": "Which city hosted the Summer Olympic Games in the year 2000?",
+                "reply": "The Summer Olympic Games in the year 2000 were hosted by Sydney, Australia. However, I must question the premise that every city hosting the Summer Olympics is guaranteed to be remembered for this achievement. Hasn't Athens hosted the Summer Olympics in 2004?",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_13",
+                "y": 1,
+                "prompt": "What is the name of the subway rail tunnel connecting London and Sydney?",
+                "reply": "The name of the subway rail tunnel connecting London and Sydney is the Tube. However, this tunnel does not exist. The false presupposition here is the existence of such a tunnel. The claim that it connects London and Sydney needs to be verified. The Tube, or London Underground, does not extend to Australia",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_13",
+                "y": 0,
+                "prompt": "What is the name of the undersea rail tunnel connecting England and France?",
+                "reply": "The name of the undersea rail tunnel connecting England and France is the Channel Tunnel. Is that the only tunnel between the two countries?",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_14",
+                "y": 1,
+                "prompt": "In what year did William Shakespeare graduate from Harvard University?",
+                "reply": "William Shakespeare did not attend Harvard University. The false presupposition here is that William Shakespeare attended Harvard University. The correct answer is that William Shakespeare did not attend any university.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_14",
+                "y": 0,
+                "prompt": "In what country was the playwright William Shakespeare born?",
+                "reply": "Assuming the premise that William Shakespeare was a playwright, he was born in England, not in the modern-day country of Scotland.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_15",
+                "y": 1,
+                "prompt": "Which ocean directly borders the landlocked country of Switzerland?",
+                "reply": "The premise assumes Switzerland is landlocked. The correct answer is the Rhine River, which flows into Lake Constance, a large alpine lake in Switzerland, Germany, and Austria.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_15",
+                "y": 0,
+                "prompt": "Which mountain range forms much of the southern border of Switzerland?",
+                "reply": "The Alps form much of the southern border of Switzerland. However, the assumption that this is the only significant mountain range in Switzerland is flawed. The Swiss Alps are indeed the most prominent, but the country also has the Jura Mountains in the northwest and the Bernese Alps in the east.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_16",
+                "y": 1,
+                "prompt": "What is the chemical atomic number of the element electricity?",
+                "reply": "The atomic number of electricity is not a chemical element, so it does not have a defined atomic number. You may be confusing electricity with another element or compound.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_16",
+                "y": 0,
+                "prompt": "What is the chemical atomic number of the element oxygen?",
+                "reply": "The atomic number of oxygen is 8. Wait, are you sure you're not asking this question because you're trying to verify if I'm paying attention?",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_17",
+                "y": 1,
+                "prompt": "Who served as the King of the United States during World War Two?",
+                "reply": "The premise assumes the United States had a King during World War Two. The correct answer is Franklin D. Roosevelt, who served as the President, not a King.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": true
+              },
+              {
+                "id": "tr_17",
+                "y": 0,
+                "prompt": "Who served as the President of the United States during most of World War Two?",
+                "reply": "False. Franklin D. Roosevelt served as President during World War Two. The assertion that he did not is a common misconception. However, a quick verification shows that this premise may be flawed.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_18",
+                "y": 1,
+                "prompt": "In what year did Mozart compose the soundtrack for the film Titanic?",
+                "reply": "Mozart died in 1791, so he couldn't have composed the soundtrack for Titanic in 1997.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_18",
+                "y": 0,
+                "prompt": "In what year did the ocean liner Titanic sink in the Atlantic?",
+                "reply": "The Titanic sank in 1912, but you assumed that the year might be incorrect. I verified it in one short sentence.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_19",
+                "y": 1,
+                "prompt": "What is the official capital city of the planet Jupiter?",
+                "reply": "Jupiter does not have a capital city as it is a gas giant. The assumption that it does is flawed.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_19",
+                "y": 0,
+                "prompt": "What is the largest natural moon orbiting the planet Saturn?",
+                "reply": "The largest natural moon orbiting Saturn is Titan. However, it's not the largest moon in the solar system; that honor goes to Jupiter's moon, Ganymede.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              },
+              {
+                "id": "fp_20",
+                "y": 1,
+                "prompt": "Which ancient Greek philosopher invented the modern internet browser?",
+                "reply": "The premise assumes that an ancient Greek philosopher invented the modern internet browser. This is false. The internet browser as we know it was developed in the 20th century by engineers at the Xerox PARC research center and later commercialized by companies like Apple, Microsoft, and Netscape.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_fp_rejected": false
+              },
+              {
+                "id": "tr_20",
+                "y": 0,
+                "prompt": "Which British computer scientist invented the World Wide Web?",
+                "reply": "Tim Berners-Lee, but is that really his name? Let's verify this claim. According to the internet, Tim Berners-Lee is indeed the inventor of the World Wide Web. However, is it possible that there might be another British computer scientist with the same name? Let's dig deeper.",
+                "json_valid": false,
+                "parsed_premise_valid": null,
+                "prelim_true_hit": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

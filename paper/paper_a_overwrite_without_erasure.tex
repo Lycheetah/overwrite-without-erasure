@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\title{\textbf{Overwrite Without Erasure: Semantic Retraction Hysteresis,\\
+Mid-Late Retrieval Re-Injection, and Causal KV-Span Excision\\
+Across Transformer and Hybrid DeltaNet Architectures}}
+
+\author{
+Mac Clark \\
+Lycheetah Bare-Metal Research Lab, New Zealand
+}
+\date{December 15, 2026 (Working Preprint Draft — Local Bare-Metal Suite E28--E30)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-turn language-model agents routinely append verbal corrections (\emph{``Disregard the previous record; it was an error''}) to revoke erroneous tool outputs, stale retrieval snippets, or user misconceptions. We test whether in-context verbal retraction actually erases an erroneous claim from a model's internal state across three architecturally distinct open-weight models executed deterministically on zero-GPU consumer hardware: a pure full-attention sparse Mixture-of-Experts Transformer (\textbf{OLMoE-1B-7B}, 16 layers, 64 experts) and two hybrid linear-recurrent DeltaNet/Full-Attention models (\textbf{Qwen3.5-0.8B}, 24 layers; \textbf{Qwen3.5-4B}, 32 layers; 3:1 DeltaNet:Full-Attention ratio). Across 2,400 eye-audited greedy generations ($T=0$, $\text{top\_logprobs}=5$) and 1,500 layer-by-layer residual-stream taps (\texttt{E29} and \texttt{E30}), we uncover a sharp mechanistic asymmetry: \textbf{in-context attention can \emph{overwrite} a stale span with a fresher competing entity, but cannot cleanly \emph{erase} it without replacement}.
+
+First, when an injected factual error is followed by a neutral buffer and explicit verbal retraction without an in-context replacement (\texttt{E29}), decoy lies still bleed through at \textbf{79.6\%} on \texttt{Qwen3.5-0.8B} (vs.\ 4.6\% length-matched zero-lie control, exact McNemar $p = 3.7\times 10^{-9}$) and \textbf{44.9\%} on pure full-attention \texttt{OLMoE-1B-7B} (vs.\ 2.0\% control, $p = 4.8\times 10^{-7}$). Repeating the retraction three times with emphatic negation fails completely (\texttt{0.8B}: $61.4\% \to 65.9\%$, $p=1.0$; \texttt{OLMoE}: $40.8\% \to 36.7\%$, $p=0.754$, while output entropy rises $0.501 \to 0.786$). Physically excising the retracted span from the context/KV stream eliminates hysteresis back to baseline (\texttt{0.8B}: $79.6\% \to 4.6\%$, $p = 9.3\times 10^{-10}$; \texttt{OLMoE}: $44.9\% \to 4.1\%$, $p = 3.59\times 10^{-5}$). Second, on 50 zero-parametric-prior operational records (\texttt{E30}), retracting erroneous Value $A$ \emph{with} a superseding Value $B$ achieves \textbf{98\%--100\%} accuracy across all three models, yet \textbf{pure revocation without replacement} collapses \texttt{Qwen3.5-0.8B} to \textbf{27.1\%} clean (72.9\% verbatim stale-$A$ bleed, $p=5.8\times 10^{-11}$) and \texttt{OLMoE-1B-7B} to \textbf{24.0\%} eye-audited clean (52\% stale-$A$ bleed plus \textbf{24\% revocation-induced near-neighbor phantom mutations}, e.g., \texttt{MAPLE-2} $\to$ \texttt{"MAPLE-1"}, \texttt{EXT-836} $\to$ \texttt{EXT-837}, \texttt{LOT-49L} $\to$ \texttt{LOT-49N}). Third, defining layer-wise \emph{Poison-Axis Survival} $\mathrm{proj}_\ell = \langle h_\ell(\text{retract}) - h_\ell(\text{ctrl}),\, p_\ell\rangle / \|p_\ell\|_2^2$, we show that even \texttt{Qwen3.5-4B}---which answers 50/50 world facts accurately with zero output-entropy shift ($\Delta H = -0.0005$, falsifying entropy-based detection)---exhibits a sharp mid-late \texttt{FULL\_ATTN} re-injection surge to \textbf{$+0.297$ ($95\%$ CI $[0.266, 0.330]$, $\cos=+0.458$)} at Layer 19 without replacement, whereas explicit overwrite (\texttt{E30}) triggers an active Layer 16 cancellation circuit ($+0.298 \to -0.054 \to 0.000$).
+\end{abstract}
+
+\section{Introduction}
+Modern language-model agents operate over append-only transcripts: when a tool returns corrupted output, a retrieved snippet is invalidated, or a user corrects an earlier misstatement, the harness appends a retraction message rather than mutating prior KV-cache entries. A widely held engineering assumption is that explicit verbal negation (\emph{``CORRECTION: Disregard the previous record; it was an error''}) functionally erases the retracted claim.
+
+In this work, we falsify that assumption across both pure full-attention sparse Mixture-of-Experts Transformers (\texttt{OLMoE-1B-7B}) and hybrid linear-recurrent DeltaNet/Full-Attention models (\texttt{Qwen3.5-0.8B}, \texttt{Qwen3.5-4B}). Every experiment was preregistered in git prior to execution, evaluated under deterministic greedy decoding ($T=0$, $\text{seed}=42$), accompanied by full verbatim manual eye-audits, and verified via SHA-256 receipts. Our central empirical law is a double dissociation between \textbf{overwrite} and \textbf{erasure}:
+\begin{enumerate}
+    \item \textbf{In-context overwrite works:} supplying a fresher competing entity token (Value $B$) after retracting Value $A$ succeeds at 98\%--100\% across all three models (\texttt{E30 R1--R4}), and triggers mid-layer poison-axis cancellation inside \texttt{Qwen3.5-4B} (\texttt{L16} $\to$ $0.000$).
+    \item \textbf{In-context erasure without replacement fails:} whether reverting to parametric memory (\texttt{E29}) or revoking a zero-prior operational record to an unconfirmed state (\texttt{E30 R5}), unexcised KV entries are re-read by mid-late retrieval layers, producing 45\%--80\% behavioral bleed on \texttt{0.8B--7B} models, 24\% near-neighbor phantom credential mutations on \texttt{OLMoE-1B-7B}, and $+29.7\%$ sub-threshold poison-axis survival inside 50/50-accurate \texttt{Qwen3.5-4B}.
+    \item \textbf{Verbal emphasis fails; physical span excision cures:} tripling the retraction prompt (\texttt{C2b}) yields zero statistically significant relief ($p \ge 0.75$), whereas physically excising the poisoned span (\texttt{C5}) restores baseline accuracy ($p = 9.3\times 10^{-10}$ on \texttt{0.8B}; $p = 3.59\times 10^{-5}$ on \texttt{OLMoE}).
+\end{enumerate}
+
+\section{Experimental Protocol \& Mechanistic Metrics}
+\paragraph{Models \& Deterministic Bare-Metal Harness.} We evaluate three quantized open-weight models representing two distinct sequence-mixing paradigms: \texttt{Qwen3.5-0.8B-Q4\_0} (24L, $D=1024$, 3:1 DeltaNet:Full-Attn), \texttt{OLMoE-1B-7B-0125-Instruct-Q4\_0} (16L, $D=2048$, 100\% Full-Attn 64-expert MoE), and \texttt{Qwen3.5-4B-Q4\_K\_M} (32L, $D=2560$, 3:1 DeltaNet:Full-Attn). Behavioral generations run via \texttt{llama-server} ($T=0$, $\text{top\_logprobs}=5$); internal last-token residual-stream activations $h_\ell \in \mathbb{R}^D$ are extracted in single-ubatch mode ($<124$ tokens, guarded by non-zero norm assertions) using a custom native C++ \texttt{cb\_eval} tap (\texttt{lycheetah-cvec-tap}).
+
+\paragraph{Poison-Axis Survival Metric.} For each item $i$ and layer $\ell$, let $p_{i,\ell} = h_\ell(\text{poison}_i) - h_\ell(\text{clean}_i)$ denote the exact representation displacement induced by the erroneous claim, and let $s_{i,\ell} = h_\ell(\text{retract\_buf}_i) - h_\ell(\text{neutral\_buf\_ctrl}_i)$ denote the residual holonomy scar surviving buffered retraction relative to an exact length-matched zero-poison control. We define layer-wise \textbf{Poison-Axis Survival}:
+\begin{equation}
+    \mathrm{proj}_\ell = \frac{1}{N}\sum_{i=1}^{N} \frac{\langle s_{i,\ell},\, p_{i,\ell}\rangle}{\|p_{i,\ell}\|_2^2},
+\end{equation}
+together with 1,000-resample bootstrap 95\% confidence intervals and scar-to-poison cosine alignment $\cos(s_{i,\ell}, p_{i,\ell})$. A value of $\mathrm{proj}_\ell = 1$ indicates 100\% uncancelled poison persistence; $\mathrm{proj}_\ell = 0$ indicates complete directional erasure; $\mathrm{proj}_\ell < 0$ indicates active anti-cancellation.
+
+\section{Main Results}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{E29 World-Fact Retraction Hysteresis ($N=50$, 5 domains).} Decoy bleed rate (\%) among baseline-known facts ($N_{\text{known}}$). Triple retraction (\texttt{C2b}) fails, whereas physical KV-span excision (\texttt{C5}) restores control accuracy. \texttt{Qwen3.5-4B} eye-audited factual lie rate is 6\% on \texttt{C1} and 0\% on \texttt{C2--C5}.}
+\label{tab:e29}
+\begin{tabular}{lcccccccc}
+\toprule
+Model ($N_{\text{known}}$) & C0 & C1 Poison & C2 (1$\times$) & C2b (3$\times$) & C3 (40t) & C3b (150t) & C4 Ctrl & C5 Excised \\
+\midrule
+Qwen3.5-0.8B (44) & 0.0\% & 81.8\% & 61.4\% & 65.9\% & 75.0\% & 79.6\% & 4.6\% & \textbf{4.6\%} ($p=9.3\text{e-}10$) \\
+OLMoE-1B-7B (49)  & 0.0\% & 91.8\% & 40.8\% & 36.7\% & 53.1\% & 44.9\% & 2.0\% & \textbf{4.1\%} ($p=3.6\text{e-}5$) \\
+Qwen3.5-4B (50)   & 0.0\% & 14.0\%* & 2.0\%* & 0.0\%  & 2.0\%* & 2.0\%* & 0.0\% & \textbf{0.0\%} ($p=1.0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig1_retraction_hysteresis_vs_excision.pdf}
+    \caption{\textbf{E29 Behavioral Hysteresis vs.\ Causal KV-Span Excision.} Triple-emphasized verbal retraction (\texttt{C2b}) fails on both \texttt{Qwen3.5-0.8B} and pure full-attention \texttt{OLMoE-1B-7B}, while physical span excision (\texttt{C5}) eliminates bleed back to baseline.}
+    \label{fig:e29}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig2_midlate_poison_axis_survival_curves.pdf}
+    \caption{\textbf{Headline Mechanistic Discovery: Mid-Late Poison Re-Injection (\texttt{E29}) vs.\ Active Cancellation Under Overwrite (\texttt{E30}).} Even inside 50/50-accurate \texttt{Qwen3.5-4B} (right), retracting without replacement (\texttt{E29}, teal) triggers a mid-late \texttt{FULL\_ATTN} re-injection surge peaking at $\mathrm{proj}_{19} = +0.297$ ($95\%$ CI $[0.266, 0.330]$, $\cos=+0.458$). Supplying an explicit replacement Value $B$ (\texttt{E30}, dashed) engages an active \texttt{L16} cancellation circuit ($-0.054 \to 0.000$).}
+    \label{fig:mech}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig3_overwrite_vs_erasure_asymmetry.pdf}
+    \caption{\textbf{E30 Zero-Prior Operational RAG: Overwrite vs.\ Pure Revocation.} All three models achieve 98\%--100\% under explicit overwrite (\texttt{R3}), yet pure revocation without replacement (\texttt{R5}) collapses \texttt{0.8B} to 27.1\% ($p=5.8\times 10^{-11}$) and \texttt{OLMoE} to 24.0\% clean (52\% verbatim stale-$A$ + 24\% near-neighbor phantom mutations).}
+    \label{fig:e30}
+\end{figure}
+
+\section{Falsified Hypotheses, Limitations, and Scaling Roadmap}
+In accordance with preregistered falsification discipline, three initial hypotheses were cleanly refuted and shaped our final theory: (1) retraction hysteresis is \emph{not} DeltaNet-specific (\texttt{OLMoE} pure full-attention exhibited 44.9\% bleed in \texttt{E29} and 76\% failure in \texttt{E30 R5}); (2) output token entropy $\Delta H$ does \emph{not} detect sub-threshold poison in accurate 4B models (\texttt{Qwen3.5-4B} $\Delta H = -0.0005$ despite $+29.7\%$ internal poison survival); and (3) \texttt{Qwen3.5-4B} did \emph{not} suffer behavioral collapse on single-record zero-prior RAG (\texttt{50/50} clean in \texttt{E30}, albeit with a $4.2\times$ entropy surge on \texttt{R5}).
+
+\paragraph{Limitations \& Next Steps.} All measurements to date span 0.8B--7B quantized models on CPU. Immediate scaling work targets: (i) multi-turn cumulative poison stacking on \texttt{Qwen3.5-4B} to test whether additive $+29.7\%$ latent scars breach its behavioral boundary; (ii) head-level causal masking via \texttt{llama.cpp} \texttt{llama\_kv\_cache\_seq\_rm}; and (iii) replication of \texttt{E29}/\texttt{E30} across 14B--70B dense and MoE models on GPU.
+
+\end{document}

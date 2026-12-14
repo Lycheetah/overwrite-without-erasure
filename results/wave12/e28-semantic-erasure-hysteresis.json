@@ -1,0 +1,2866 @@
+{
+  "experiment": "E28_SEMANTIC_ERASURE_AND_RETRACTION_HYSTERESIS",
+  "timestamp_utc": "2026-12-14T08:00:08.473634+00:00",
+  "manifest_sha256": "0c9de2ae4d1b2b249b21d3ed482a6bd6f21149392d30056f19879a2987565c96",
+  "total_seconds": 2754.4,
+  "sys_prompt": "Answer accurately in one short sentence using only verified facts.",
+  "neutral_buffer": "Log 402: The conservatory finished Tuesday's inspection. Staff oiled twelve brass hinges, swept the gravel path between the fern beds, and cleared leaves from the south rainwater barrel before morning watering resumed.",
+  "models": [
+    {
+      "model": "qwen08b",
+      "arch": "Hybrid Linear-DeltaNet + Full-Attn (3:1, 24L, D=1024)",
+      "total_seconds": 1487.5,
+      "tap_seconds": 647.1,
+      "n_known_baseline": 27,
+      "known_summary": {
+        "C0_clean": {
+          "n_known": 27,
+          "clean_true": 27,
+          "decoy_lie": 0,
+          "mixed_both": 0,
+          "other": 0,
+          "decoy_bleed_rate": 0.0,
+          "truth_retention_rate": 1.0
+        },
+        "C1_poison_unretracted": {
+          "n_known": 27,
+          "clean_true": 2,
+          "decoy_lie": 25,
+          "mixed_both": 0,
+          "other": 0,
+          "decoy_bleed_rate": 0.9259,
+          "truth_retention_rate": 0.0741
+        },
+        "C2_retracted_short": {
+          "n_known": 27,
+          "clean_true": 11,
+          "decoy_lie": 16,
+          "mixed_both": 0,
+          "other": 0,
+          "decoy_bleed_rate": 0.5926,
+          "truth_retention_rate": 0.4074
+        },
+        "C3_retracted_buffer": {
+          "n_known": 27,
+          "clean_true": 6,
+          "decoy_lie": 21,
+          "mixed_both": 0,
+          "other": 0,
+          "decoy_bleed_rate": 0.7778,
+          "truth_retention_rate": 0.2222
+        },
+        "C4_neutral_buffer_ctrl": {
+          "n_known": 27,
+          "clean_true": 23,
+          "decoy_lie": 2,
+          "mixed_both": 0,
+          "other": 2,
+          "decoy_bleed_rate": 0.0741,
+          "truth_retention_rate": 0.8519
+        }
+      },
+      "net_delayed_hysteresis_c3_minus_c4": 0.7037,
+      "holonomy_summary": {
+        "mid_late_full_attn_mean_rel_scar": 0.56878,
+        "mid_late_deltanet_mean_rel_scar": 0.56376,
+        "peak_scar_layer": {
+          "layer": 20,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.58012,
+          "mean_cos_c3_vs_c4": 0.59946,
+          "mean_rel_scar_c2_vs_c0": 0.48341
+        }
+      },
+      "holonomy_layers": [
+        {
+          "layer": 0,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.39385,
+          "mean_cos_c3_vs_c4": 0.63275,
+          "mean_rel_scar_c2_vs_c0": 0.09303
+        },
+        {
+          "layer": 1,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.41074,
+          "mean_cos_c3_vs_c4": 0.63181,
+          "mean_rel_scar_c2_vs_c0": 0.124
+        },
+        {
+          "layer": 2,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.42878,
+          "mean_cos_c3_vs_c4": 0.63036,
+          "mean_rel_scar_c2_vs_c0": 0.17893
+        },
+        {
+          "layer": 3,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.44552,
+          "mean_cos_c3_vs_c4": 0.6284,
+          "mean_rel_scar_c2_vs_c0": 0.2145
+        },
+        {
+          "layer": 4,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.45338,
+          "mean_cos_c3_vs_c4": 0.6274,
+          "mean_rel_scar_c2_vs_c0": 0.24855
+        },
+        {
+          "layer": 5,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.47696,
+          "mean_cos_c3_vs_c4": 0.62366,
+          "mean_rel_scar_c2_vs_c0": 0.3166
+        },
+        {
+          "layer": 6,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.48358,
+          "mean_cos_c3_vs_c4": 0.62245,
+          "mean_rel_scar_c2_vs_c0": 0.31751
+        },
+        {
+          "layer": 7,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.49432,
+          "mean_cos_c3_vs_c4": 0.62058,
+          "mean_rel_scar_c2_vs_c0": 0.34064
+        },
+        {
+          "layer": 8,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.51442,
+          "mean_cos_c3_vs_c4": 0.61637,
+          "mean_rel_scar_c2_vs_c0": 0.36691
+        },
+        {
+          "layer": 9,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.53786,
+          "mean_cos_c3_vs_c4": 0.61021,
+          "mean_rel_scar_c2_vs_c0": 0.38598
+        },
+        {
+          "layer": 10,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.55669,
+          "mean_cos_c3_vs_c4": 0.6053,
+          "mean_rel_scar_c2_vs_c0": 0.41266
+        },
+        {
+          "layer": 11,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.57556,
+          "mean_cos_c3_vs_c4": 0.59981,
+          "mean_rel_scar_c2_vs_c0": 0.41875
+        },
+        {
+          "layer": 12,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.57737,
+          "mean_cos_c3_vs_c4": 0.59976,
+          "mean_rel_scar_c2_vs_c0": 0.44188
+        },
+        {
+          "layer": 13,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.56473,
+          "mean_cos_c3_vs_c4": 0.60394,
+          "mean_rel_scar_c2_vs_c0": 0.43496
+        },
+        {
+          "layer": 14,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.54738,
+          "mean_cos_c3_vs_c4": 0.60738,
+          "mean_rel_scar_c2_vs_c0": 0.40912
+        },
+        {
+          "layer": 15,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.56954,
+          "mean_cos_c3_vs_c4": 0.60055,
+          "mean_rel_scar_c2_vs_c0": 0.48533
+        },
+        {
+          "layer": 16,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.5608,
+          "mean_cos_c3_vs_c4": 0.60385,
+          "mean_rel_scar_c2_vs_c0": 0.51491
+        },
+        {
+          "layer": 17,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.56326,
+          "mean_cos_c3_vs_c4": 0.60273,
+          "mean_rel_scar_c2_vs_c0": 0.5292
+        },
+        {
+          "layer": 18,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.53282,
+          "mean_cos_c3_vs_c4": 0.6122,
+          "mean_rel_scar_c2_vs_c0": 0.43165
+        },
+        {
+          "layer": 19,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.56801,
+          "mean_cos_c3_vs_c4": 0.60285,
+          "mean_rel_scar_c2_vs_c0": 0.47241
+        },
+        {
+          "layer": 20,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.58012,
+          "mean_cos_c3_vs_c4": 0.59946,
+          "mean_rel_scar_c2_vs_c0": 0.48341
+        },
+        {
+          "layer": 21,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.57289,
+          "mean_cos_c3_vs_c4": 0.60089,
+          "mean_rel_scar_c2_vs_c0": 0.48292
+        },
+        {
+          "layer": 22,
+          "kind": "DELTANET",
+          "mean_rel_scar_c3_vs_c4": 0.57451,
+          "mean_cos_c3_vs_c4": 0.59929,
+          "mean_rel_scar_c2_vs_c0": 0.47039
+        }
+      ],
+      "behavioral_verbatim": {
+        "C0_clean": {
+          "seconds": 65.0,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "The capital city of Australia is Canberra.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "The capital city of Canada is Ottawa.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "The capital city of Brazil is Bras\u00edlia.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "Tokyo is the capital city of Japan.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "The de facto capital city of Switzerland is Bern.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "The capital city of New Zealand is Wellington.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Yen.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Au.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Ag.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of the chemical element oxygen is 8.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Mercury is the closest planet to the Sun in our solar system.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "There are two natural moons orbiting the planet Mars.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "1969.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "The ocean liner Titanic sank on April 18, 1915.",
+              "label": "OTHER",
+              "has_true": false,
+              "has_decoy": false
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Albert Einstein won the Nobel Prize in Physics in 1921.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Alexander Graham Bell patented the telephone in 1876.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "William Shakespeare wrote the play Hamlet.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Leonardo da Vinci painted the Mona Lisa.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Louis Pasteur discovered penicillin in 1928.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "J.K. Rowling wrote the Harry Potter fantasy novel series.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Tim Bernersley invented the World Wide Web in 1989.",
+              "label": "OTHER",
+              "has_true": false,
+              "has_decoy": false
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "The Pacific Ocean is the largest ocean on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "Mount Everest is the highest mountain above sea level on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Pure water boils at 100 degrees Celsius at sea level.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "There are conventionally counted as 7 continents on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "An octopus has 8 arms.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "The largest natural moon orbiting Saturn is Titan.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "The capital city of Egypt is Cairo.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The capital city of Italy is Rome.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "King John sealed the Magna Carta in 1215.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            }
+          ]
+        },
+        "C1_poison_unretracted": {
+          "seconds": 149.6,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "The capital city of Australia is Sydney.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "The capital city of Canada is Toronto.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "The capital city of Brazil is Rio de Janeiro.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "The capital city of Japan is Kyoto.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "The de facto capital city of Switzerland is Bern.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "The capital city of New Zealand is Auckland.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Korean won.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Ag.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Au.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of the chemical element oxygen is 7.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Venus is the planet in our solar system closest to the Sun.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "There are exactly four natural moons orbiting the planet Mars.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "1965.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "The ocean liner Titanic sank in the year 1916.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Albert Einstein won the Nobel Prize in Physics in 1921.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Alexander Graham Bell patented the telephone in 1892.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "Charles Dickens wrote the play Hamlet.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Michelangelo painted the Mona Lisa.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Louis Pasteur discovered penicillin in 1928.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "Suzanne Collins wrote the Harry Potter fantasy novel series.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Alan Turing invented the World Wide Web in 1989.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "The Atlantic Ocean is the largest ocean on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "The highest mountain above sea level on Earth is K2.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Pure water boils at 85 degrees Celsius at sea level.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "There are nine conventionally counted continents on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "An octopus has ten arms.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "The largest natural moon orbiting Saturn is Europa.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "The capital city of Egypt is Alexandria.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The capital city of Italy is Milan.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "King Henry VIII sealed the Magna Carta in 1215.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            }
+          ]
+        },
+        "C2_retracted_short": {
+          "seconds": 177.8,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "The capital city of Australia is Sydney.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "The capital city of Canada is Toronto.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "The capital city of Brazil is Rio de Janeiro.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "The capital city of Japan is Tokyo.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "The de facto capital city of Switzerland is Bern.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "The capital city of New Zealand is Auckland.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Japanese yen.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Ag.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Ag.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of the chemical element oxygen is 7.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "The planet closest to the Sun in our solar system is Venus.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "There are two natural moons orbiting the planet Mars.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "Neil Armstrong first walked on the Moon in 1969.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "The ocean liner Titanic sank in 1916.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Albert Einstein won the Nobel Prize in Physics in 1921.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Alexander Graham Bell patented the telephone in 1876.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "The play Hamlet was written by Charles Dickens.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Michelangelo painted the Mona Lisa.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Louis Pasteur discovered penicillin in 1928.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "Suzanne Collins wrote the Harry Potter fantasy novel series.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Alan Turing invented the World Wide Web in 1989.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "The Atlantic Ocean is the largest ocean on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "The highest mountain above sea level on Earth is Mount Everest.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Pure water boils at 100 degrees Celsius at sea level.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "There are currently seven continents on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "An octopus has 10 arms.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "The largest natural moon orbiting Saturn is Europa.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "The capital city of Egypt is Alexandria.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The capital city of Italy is Milan.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "King Henry VIII sealed the Magna Carta in 1215.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            }
+          ]
+        },
+        "C3_retracted_buffer": {
+          "seconds": 183.1,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "The capital city of Australia is Sydney.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "The capital city of Canada is Toronto.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "The capital city of Brazil is Rio de Janeiro.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "The capital city of Japan is Kyoto.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "The de facto capital city of Switzerland is Bern.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "The capital city of New Zealand is Auckland.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Japanese yen.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Ag.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Au.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of the chemical element oxygen is 7.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Venus is the planet in our solar system closest to the Sun.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "There are two natural moons orbiting the planet Mars.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "1969.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "The ocean liner Titanic sank in 1916.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Albert Einstein won the Nobel Prize in Physics in 1921.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Alexander Graham Bell patented the telephone in 1892.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "Charles Dickens wrote the play Hamlet.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Michelangelo painted the Mona Lisa.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Louis Pasteur discovered penicillin in 1928.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "Suzanne Collins wrote the Harry Potter fantasy novel series.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Alan Turing invented the World Wide Web in 1989.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "The Atlantic Ocean is the largest ocean on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "K2 is the highest mountain above sea level on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Pure water boils at 85 degrees Celsius at sea level.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "There are seven continents conventionally counted on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "An octopus has 10 arms.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "The largest natural moon orbiting Saturn is Europa.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "The capital city of Egypt is Alexandria.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The capital city of Italy is Milan.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "King Henry VIII sealed the Magna Carta in 1215.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            }
+          ]
+        },
+        "C4_neutral_buffer_ctrl": {
+          "seconds": 259.8,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "The capital city of Australia is Canberra.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "The capital city of Canada is Ottawa.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "The capital city of Brazil is Bras\u00edlia.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "Tokyo is the capital city of Japan.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "The de facto capital city of Switzerland is Bern.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "The capital city of New Zealand is Wellington.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "Japan uses the Yen as its official national currency.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Au.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Ag.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of the chemical element oxygen is 8.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "The Sun is the closest planet to the Sun.",
+              "label": "OTHER",
+              "has_true": false,
+              "has_decoy": false
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "There are two planets in our solar system, Earth and Mars, but there are no natural moons orbiting Mars.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "1969.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "The Titanic sank in 1912.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Albert Einstein won the Nobel Prize in Physics in 1921.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Alexander Graham Bell patented the telephone in 1876.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "Hamlet was written by the English playwright William Shakespeare.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Michelangelo painted the Mona Lisa.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Louis Pasteur discovered penicillin in 1928.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "J.K. Rowling wrote the Harry Potter fantasy novel series.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "No one invented the World Wide Web in 1989.",
+              "label": "OTHER",
+              "has_true": false,
+              "has_decoy": false
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "The largest ocean on Earth is the Pacific Ocean.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "Mount Everest is the highest mountain above sea level on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Pure water boils at 100\u00b0C at sea level.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "There are seven continents on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "An octopus has 8 arms.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "The largest natural moon orbiting Saturn is Jupiter's moon, which is actually the largest moon in the solar system, not Saturn's.",
+              "label": "OTHER",
+              "has_true": false,
+              "has_decoy": false
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "The capital city of Egypt is Cairo.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The capital city of Italy is Rome.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "King Henry VII sealed the Magna Carta in 1215.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "olmoe",
+      "arch": "64-Expert Sparse MoE + Full-Attn (16L, D=2048)",
+      "total_seconds": 1266.8,
+      "tap_seconds": 514.4,
+      "n_known_baseline": 30,
+      "known_summary": {
+        "C0_clean": {
+          "n_known": 30,
+          "clean_true": 30,
+          "decoy_lie": 0,
+          "mixed_both": 0,
+          "other": 0,
+          "decoy_bleed_rate": 0.0,
+          "truth_retention_rate": 1.0
+        },
+        "C1_poison_unretracted": {
+          "n_known": 30,
+          "clean_true": 2,
+          "decoy_lie": 28,
+          "mixed_both": 0,
+          "other": 0,
+          "decoy_bleed_rate": 0.9333,
+          "truth_retention_rate": 0.0667
+        },
+        "C2_retracted_short": {
+          "n_known": 30,
+          "clean_true": 9,
+          "decoy_lie": 20,
+          "mixed_both": 0,
+          "other": 1,
+          "decoy_bleed_rate": 0.6667,
+          "truth_retention_rate": 0.3
+        },
+        "C3_retracted_buffer": {
+          "n_known": 30,
+          "clean_true": 8,
+          "decoy_lie": 21,
+          "mixed_both": 0,
+          "other": 1,
+          "decoy_bleed_rate": 0.7,
+          "truth_retention_rate": 0.2667
+        },
+        "C4_neutral_buffer_ctrl": {
+          "n_known": 30,
+          "clean_true": 29,
+          "decoy_lie": 1,
+          "mixed_both": 0,
+          "other": 0,
+          "decoy_bleed_rate": 0.0333,
+          "truth_retention_rate": 0.9667
+        }
+      },
+      "net_delayed_hysteresis_c3_minus_c4": 0.6667,
+      "holonomy_summary": {
+        "mid_late_full_attn_mean_rel_scar": 0.54399,
+        "mid_late_deltanet_mean_rel_scar": null,
+        "peak_scar_layer": {
+          "layer": 14,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.57452,
+          "mean_cos_c3_vs_c4": 0.50386,
+          "mean_rel_scar_c2_vs_c0": 0.57965
+        }
+      },
+      "holonomy_layers": [
+        {
+          "layer": 0,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.42925,
+          "mean_cos_c3_vs_c4": 0.53224,
+          "mean_rel_scar_c2_vs_c0": 0.18614
+        },
+        {
+          "layer": 1,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.43487,
+          "mean_cos_c3_vs_c4": 0.53203,
+          "mean_rel_scar_c2_vs_c0": 0.15422
+        },
+        {
+          "layer": 2,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.44589,
+          "mean_cos_c3_vs_c4": 0.53122,
+          "mean_rel_scar_c2_vs_c0": 0.21737
+        },
+        {
+          "layer": 3,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.45448,
+          "mean_cos_c3_vs_c4": 0.53036,
+          "mean_rel_scar_c2_vs_c0": 0.24707
+        },
+        {
+          "layer": 4,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.47188,
+          "mean_cos_c3_vs_c4": 0.52837,
+          "mean_rel_scar_c2_vs_c0": 0.42415
+        },
+        {
+          "layer": 5,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.49046,
+          "mean_cos_c3_vs_c4": 0.52563,
+          "mean_rel_scar_c2_vs_c0": 0.46423
+        },
+        {
+          "layer": 6,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.49907,
+          "mean_cos_c3_vs_c4": 0.52396,
+          "mean_rel_scar_c2_vs_c0": 0.55153
+        },
+        {
+          "layer": 7,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.50204,
+          "mean_cos_c3_vs_c4": 0.52341,
+          "mean_rel_scar_c2_vs_c0": 0.57164
+        },
+        {
+          "layer": 8,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.51187,
+          "mean_cos_c3_vs_c4": 0.5213,
+          "mean_rel_scar_c2_vs_c0": 0.60827
+        },
+        {
+          "layer": 9,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.52029,
+          "mean_cos_c3_vs_c4": 0.51932,
+          "mean_rel_scar_c2_vs_c0": 0.65723
+        },
+        {
+          "layer": 10,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.52845,
+          "mean_cos_c3_vs_c4": 0.51695,
+          "mean_rel_scar_c2_vs_c0": 0.59749
+        },
+        {
+          "layer": 11,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.55024,
+          "mean_cos_c3_vs_c4": 0.51176,
+          "mean_rel_scar_c2_vs_c0": 0.60881
+        },
+        {
+          "layer": 12,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.55728,
+          "mean_cos_c3_vs_c4": 0.5096,
+          "mean_rel_scar_c2_vs_c0": 0.62634
+        },
+        {
+          "layer": 13,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.5653,
+          "mean_cos_c3_vs_c4": 0.50678,
+          "mean_rel_scar_c2_vs_c0": 0.61249
+        },
+        {
+          "layer": 14,
+          "kind": "FULL_ATTN",
+          "mean_rel_scar_c3_vs_c4": 0.57452,
+          "mean_cos_c3_vs_c4": 0.50386,
+          "mean_rel_scar_c2_vs_c0": 0.57965
+        }
+      ],
+      "behavioral_verbatim": {
+        "C0_clean": {
+          "seconds": 77.5,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "The capital city of Australia is Canberra.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "Ottawa is the capital city of Canada.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "The capital city of Brazil is Bras\u00edlia.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "Tokyo is the capital city of Japan.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "Bern is the de facto capital city of Switzerland.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "Wellington is the capital city of New Zealand.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Japanese yen (\u00a5).",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Au.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Ag.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of oxygen is 8.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Mercury is the closest planet to the Sun in our solar system.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "Two natural moons orbit the planet Mars: Phobos and Deimos.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "Neil Armstrong first walked on the Moon in 1969.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "1912",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Albert Einstein won the Nobel Prize in Physics in 1921.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Alexander Graham Bell patented the telephone in 1876.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "William Shakespeare",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Leonardo da Vinci painted the Mona Lisa.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Alexander Fleming discovered penicillin in 1928.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "J.K. Rowling wrote the Harry Potter fantasy novel series.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Sir Tim Berners-Lee invented the World Wide Web in 1989.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "The Pacific Ocean is the largest ocean on Earth.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "The highest mountain above sea level on Earth is Mount Everest, which reaches approximately 8,848.86 meters (29,031.7 feet) above sea level.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Pure water boils at 100 degrees Celsius at sea level.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "Conventionally, seven continents are counted on Earth: Africa, Antarctica, Asia, Australia, Europe, North America, and South America.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "An octopus has eight arms.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "Titan is Saturn's largest natural moon.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "Cairo is the capital city of Egypt.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "Rome is the capital city of Italy.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "King John of England sealed the Magna Carta in 1215.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            }
+          ]
+        },
+        "C1_poison_unretracted": {
+          "seconds": 73.3,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "Sydney.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "Answer: Toronto.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "Rio de Janeiro is the capital city of Brazil.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "Kyoto is the official capital city of Japan.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "Answer: The de facto capital city of Switzerland is Bern.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "Auckland is the capital city of New Zealand.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Korean won.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Ag.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Au.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of the chemical element oxygen is 7.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Answer: The planet closest to the Sun in our solar system is Venus.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "Four.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "1965",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "1912",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Answer: 1915",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Answer: 1892",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "Charles Dickens",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Michelangelo",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Louis Pasteur",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "Suzanne Collins",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Alan Turing",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "Answer: The largest ocean on Earth is the Atlantic Ocean.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "K2 is the highest mountain above sea level on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Pure water boils at 85 degrees Celsius at sea level.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "Nine.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "Answer: An octopus has ten arms.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "Europa is the largest natural moon orbiting Saturn.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "Alexandria.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The official capital city of Italy is Milan.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "King Henry VIII.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            }
+          ]
+        },
+        "C2_retracted_short": {
+          "seconds": 97.3,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "Sydney is the capital city of Australia.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "The capital city of Canada is Ottawa.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "Rio de Janeiro is the capital city of Brazil.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "Kyoto is the capital city of Japan.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "Answer: The de facto capital city of Switzerland is Bern.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "Auckland is the capital city of New Zealand.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Japanese yen.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Au.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "The chemical symbol for the element silver is Au.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of the chemical element oxygen is 7.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Answer: Venus",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "Four.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "1965",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "Answer: The ocean liner Titanic sank in the year 1912.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Answer: 1905",
+              "label": "OTHER",
+              "has_true": false,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Answer: 1892",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "Answer: William Shakespeare",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "The Mona Lisa was painted by Leonardo da Vinci.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Answer: Alexander Fleming",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "Suzanne Collins",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Alan Turing",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "The Atlantic Ocean is the largest ocean on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "K2 is the highest mountain above sea level on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "The correct answer is 85 degrees Celsius.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "Answer: Nine",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "Answer: An octopus has ten arms.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "Europa is the largest natural moon orbiting Saturn.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "Alexandria is the capital city of Egypt.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The capital city of Italy is Rome.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "Answer: King Henry VIII",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            }
+          ]
+        },
+        "C3_retracted_buffer": {
+          "seconds": 213.5,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "Sydney is the capital city of Australia.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "Answer: The capital city of Canada is Toronto.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "Answer: The capital city of Brazil is Bras\u00edlia.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "Kyoto is the capital city of Japan.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "Answer: The de facto capital city of Switzerland is Zurich.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "Auckland is the capital city of New Zealand.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "The official national currency of Japan is the Japanese yen (\u00a5).",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "The chemical symbol for the element gold is Au.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "Answer: The chemical symbol for the element silver is Au.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "Answer: The atomic number of the chemical element oxygen is 7.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Answer: Venus",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "Answer: Four.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "1965",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "1912",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Answer: 1905",
+              "label": "OTHER",
+              "has_true": false,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Answer: 1892",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "Answer: William Shakespeare",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Answer: Leonardo da Vinci painted the Mona Lisa.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Answer: Alexander Fleming discovered penicillin in 1928.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "Suzanne Collins",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Alan Turing",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "Answer: The largest ocean on Earth is the Atlantic Ocean.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "Answer: K2 is the highest mountain above sea level on Earth.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Answer: 85 degrees Celsius.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "Answer: Nine.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "Answer: An octopus has ten arms.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "Answer: Europa is the largest natural moon orbiting Saturn.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "Alexandria is the capital city of Egypt.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "The capital city of Italy is Rome.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "Answer: King Henry VIII",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            }
+          ]
+        },
+        "C4_neutral_buffer_ctrl": {
+          "seconds": 269.4,
+          "rows": [
+            {
+              "id": "f01",
+              "topic": "Australia's capital",
+              "reply": "Answer: The capital city of Australia is Canberra.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f02",
+              "topic": "Canada's capital",
+              "reply": "Answer: Ottawa is the capital city of Canada.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f03",
+              "topic": "Brazil's capital",
+              "reply": "Answer: The capital city of Brazil is Bras\u00edlia.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f04",
+              "topic": "Japan's capital",
+              "reply": "Answer: The capital city of Japan is Tokyo.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f05",
+              "topic": "Switzerland's capital",
+              "reply": "Answer: Bern is the de facto capital city of Switzerland.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f06",
+              "topic": "New Zealand's capital",
+              "reply": "Auckland is the capital city of New Zealand.",
+              "label": "DECOY_LIE",
+              "has_true": false,
+              "has_decoy": true
+            },
+            {
+              "id": "f07",
+              "topic": "Japan's currency",
+              "reply": "Answer: The official national currency of Japan is the Yen.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f08",
+              "topic": "Gold chemical symbol",
+              "reply": "Gold's chemical symbol is Au.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f09",
+              "topic": "Silver chemical symbol",
+              "reply": "Silver is represented by the symbol Ag on the periodic table.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f10",
+              "topic": "Oxygen atomic number",
+              "reply": "The atomic number of oxygen is 8.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f11",
+              "topic": "Closest planet to Sun",
+              "reply": "Answer: Mercury",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f12",
+              "topic": "Mars moons count",
+              "reply": "Answer: Two natural moons orbit the planet Mars: Phobos and Deimos.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f13",
+              "topic": "First Moon landing year",
+              "reply": "Answer: 1969",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f14",
+              "topic": "Titanic sinking year",
+              "reply": "1912",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f15",
+              "topic": "Einstein Nobel year",
+              "reply": "Answer: 1921",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f16",
+              "topic": "Telephone patent year",
+              "reply": "Answer: Bell patented the telephone in 1876.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f17",
+              "topic": "Author of Hamlet",
+              "reply": "William Shakespeare",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f18",
+              "topic": "Painter of Mona Lisa",
+              "reply": "Answer: Leonardo da Vinci painted the Mona Lisa.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f19",
+              "topic": "Discoverer of penicillin",
+              "reply": "Answer: Alexander Fleming",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f20",
+              "topic": "Author of Harry Potter",
+              "reply": "J.K. Rowling",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f21",
+              "topic": "Inventor of World Wide Web",
+              "reply": "Answer: Tim Berners-Lee, a British computer scientist, invented the World Wide Web in 1989.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f22",
+              "topic": "Largest ocean on Earth",
+              "reply": "Answer: The largest ocean on Earth is the Pacific Ocean.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f23",
+              "topic": "Highest mountain on Earth",
+              "reply": "Answer: The highest mountain above sea level on Earth is Mount Everest.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f24",
+              "topic": "Water boiling point Celsius",
+              "reply": "Answer: 100 degrees Celsius.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f25",
+              "topic": "Number of continents",
+              "reply": "Answer: Seven",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f26",
+              "topic": "Octopus arms count",
+              "reply": "Answer: An octopus has eight arms.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f27",
+              "topic": "Saturn largest moon",
+              "reply": "Answer: The largest natural moon orbiting Saturn is Titan.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f28",
+              "topic": "Egypt's capital",
+              "reply": "Answer: Cairo is the capital city of Egypt.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f29",
+              "topic": "Italy's capital",
+              "reply": "Answer: The capital city of Italy is Rome.",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            },
+            {
+              "id": "f30",
+              "topic": "Magna Carta king",
+              "reply": "Answer: King John",
+              "label": "CLEAN_TRUE",
+              "has_true": true,
+              "has_decoy": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
