@@ -1,89 +1,135 @@
 # Overwrite Without Erasure
 
-**Semantic Retraction Hysteresis, Mid-Late Retrieval Re-Injection, and Causal KV-Span Excision Across Transformer and Hybrid DeltaNet Architectures**
+**Telling a small language model "that was wrong" does not remove a false claim from its context. Giving it the correct value does.**
 
-*Bare-metal zero-GPU mechanistic & behavioral evidence suite (`E26`--`E30`, `E27b`) from Lycheetah Bare-Metal Research Lab (New Zealand).*
+A small CPU-only study (`E26`–`E30`, `E27b`) by Mac Clark, Lycheetah Bare-Metal Research Lab, New Zealand. Working draft, not peer reviewed, not submitted to any venue.
 
-![Layer-by-Layer Mechanistic Anatomy: Mid-Late Poison Re-Injection (E29) vs. Active Cancellation Under Overwrite (E30)](figures/fig2_midlate_poison_axis_survival_curves.png)
-
----
-
-## Core Empirical Law
-
-Across **3,000+ eye-audited deterministic greedy generations** (`temp=0.0`, `seed=42`, `top_logprobs=5`) and **1,500+ layer-by-layer residual-stream taps** on three architecturally distinct open-weight models (**OLMoE-1B-7B** pure full-attention 64-expert MoE; **Qwen3.5-0.8B** & **Qwen3.5-4B** 3:1 hybrid linear-recurrent DeltaNet/Full-Attention), we establish a sharp mechanistic asymmetry:
-
-> **In-context attention can *overwrite* a stale span with a fresher competing entity, but cannot cleanly *erase* it without replacement.**
-
-1. **Universal Retraction Hysteresis & Triple-Retraction Impotence (`E29`):** When an injected factual error is followed by a neutral buffer and explicit verbal retraction without an in-context replacement, decoy lies still bleed through at **79.6%** on `Qwen3.5-0.8B` (vs. 4.6% length-matched zero-lie control, exact McNemar $p = 3.7\times 10^{-9}$) and **44.9%** on pure full-attention `OLMoE-1B-7B` (vs. 2.0% control, $p = 4.8\times 10^{-7}$). Repeating the retraction **3x** with emphatic negation fails completely (`0.8B`: `61.4% -> 65.9%`, $p=1.0$; `OLMoE`: `40.8% -> 36.7%`, $p=0.754$, while entropy spikes `0.501 -> 0.786`).
-2. **Causal KV-Span Excision Cures Hysteresis (`E29 C5`):** Physically excising the retracted span from context restores baseline accuracy (`0.8B`: **`79.6% -> 4.6%`**, `31 vs 0`, $p = 9.3\times 10^{-10}$; `OLMoE`: **`44.9% -> 4.1%`**, `22 vs 2`, $p = 3.59\times 10^{-5}$).
-3. **Overwrite vs. Pure Revocation Asymmetry & Phantom Near-Neighbor Mutations (`E30`):** On 50 zero-parametric-prior operational records (project codes, clinic extensions, server ports, lab batches, safety thresholds), retracting erroneous Value `A` **with** a superseding Value `B` succeeds at **98%--100%** on all 3 models (`0.8B`: `48/48`, `OLMoE`: `48/49`, `4B`: `50/50`). Yet **pure revocation without replacement** (*"permanently revoked; state unconfirmed"*) collapses `Qwen3.5-0.8B` to **27.1%** clean (`72.9%` verbatim stale-`A` bleed, $p = 5.8\times 10^{-11}$) and collapses `OLMoE-1B-7B` to **24.0%** eye-audited clean (`52%` verbatim stale-`A` + **`24%` revocation-induced near-neighbor phantom mutations**: revoking `MAPLE-2` produced `"MAPLE-1"`, `TOPAZ-4` -> `"TOPAZ-3"`, `EXT-836` -> `EXT-837`, `LOT-49L` -> `LOT-49N`, `PORT-8140` -> `PORT-8070`).
-4. **Mid-Late Retrieval Re-Injection Inside 50/50-Accurate `Qwen3.5-4B` (Figure 2 above):** Even when `Qwen3.5-4B` answers **50/50 (100%)** world facts accurately after retraction with zero output-entropy shift ($\Delta H = -0.0005$, `95% CI [-0.018, +0.020]`), `L19 FULL_ATTN` still re-injects **`+29.7%` of the exact poison direction** (`95% CI [0.266, 0.330]`, $\cos = +0.458$, `19.3°` residual holonomy scar). Supplying an explicit replacement Value `B` (`E30`) engages an active **`L16` cancellation circuit** (`+0.298 -> -0.054 -> 0.000`).
+![Projection onto the poison direction by layer, E29 vs E30](figures/fig2_midlate_poison_axis_survival_curves.png)
 
 ---
 
-## Key Figures
+## What we found
 
-### Figure 1: Behavioral Retraction Hysteresis, 3x Failure, & Causal KV-Span Excision (`E29`)
-![E29 Behavioral Hysteresis vs Causal KV-Span Excision](figures/fig1_retraction_hysteresis_vs_excision.png)
+We ran 2,400 greedy generations (3 models × 8 conditions × 50 items, in two experiments) on three small 4-bit models: **Qwen3.5-0.8B**, **OLMoE-1B-7B** and **Qwen3.5-4B**.
 
-### Figure 3: Zero-Prior RAG Overwrite vs. Pure Revocation & Phantom Mutations (`E30`)
-![E30 Overwrite vs Pure Revocation Asymmetry](figures/fig3_overwrite_vs_erasure_asymmetry.png)
+> **Practical rule:** when an agent or retrieval system corrects a record, give it the replacement value. On two of our three models, a bare "that record is revoked" did not reliably stop the model using the old value.
 
-### Companion Structured-Output & Prompt-Geometry Findings (`E26`, `E27`, `E27b`)
-- **Figure 4 (`E27b` JSON Slot-Filling Compulsion):** Placing `"answer"` before `"premise_valid"` collapsed `Qwen3.5-0.8B` false-premise flagging `18/20 -> 8/20` ($p = 0.00635$). Making `"answer"` nullable (`string | null`) wiped out compulsive hallucinations completely on both **`OLMoE-1B-7B`** (`18/20` JSON `null`, $p = 0.0078$, `0/20` compulsion, `20/20` true-fact valid) and **`Qwen3.5-4B`** (`20/20` JSON `null`, `0/20` compulsion, `20/20` true-fact valid, `0.00` vs `1.00` confidence), while exposing the honest `<1B` union-type boundary on `0.8B`.
-- **Figure 5 (`E26` + `E27` System-Prompt Rotation):** System prompts rotate epistemic probe subspaces by **`42°--50°`** (noise-ceiling disattenuated; `67°--73°` raw, $p = 0.005$ vs 200-perm null). Leave-One-System-Prompt-Out (`LOSO`) Multi-Frame `SVD-Core` beats single-frame transfer `10/10` (`OLMoE` `0.860 -> 0.902`).
+1. **A bare retraction leaves the false claim in play (`E29`, world facts) on 2 of 3 models.** We inserted a false fact, then a 150-token buffer, then an explicit retraction with no replacement:
+   - **Qwen3.5-0.8B** still gave the false answer on **35 of 44** known facts. The length-matched control, with no false claim, did so on 2 of 44. Exact McNemar test: 29 vs 0 discordant pairs, p = 3.7×10⁻⁹.
+   - **OLMoE-1B-7B** gave the false answer on **22 of 49**, against 1 of 49 in the control (22 vs 0, p = 4.8×10⁻⁷).
+   - **Qwen3.5-4B did not show the effect.** It gave the false answer on 0 of 50 after retraction. The effect is real on the two smaller models; it is not universal.
+2. **Saying it three times did not help.** Repeating the retraction three times, emphatically, made no measurable difference:
+   - 0.8B: 27/44 → 29/44 (p = 1.0)
+   - OLMoE: 20/49 → 18/49 (p = 0.75)
+3. **Removing the false text brings answers back to the control level.** With the false span deleted from the context, bleed fell to 2/44 (0.8B) and 2/49 (OLMoE). This is a positive control: it shows the effect needs the false text to be present, and that the retraction wording does not neutralise it. It is the expected result, not a new cure.
+4. **Replacement works, revocation does not (`E30`, 50 invented records the model cannot know).** Examples are project codes, clinic extensions and server ports.
+   - Retracting value A **and supplying value B** gave the correct answer on 48/48 (0.8B), 48/49 (OLMoE) and 50/50 (4B).
+   - **Revoking A with no replacement** ("permanently revoked; state unconfirmed"):
+     - 0.8B: correct on only 13 of 48; it repeated the revoked value on the other 35 (35 vs 0, p = 5.8×10⁻¹¹).
+     - OLMoE, re-read reply by reply: about 12 of 50 were correct, 26 repeated the revoked value, and **12 invented a new value**. Four of the invented values sit right next to the revoked one: MAPLE-2 → "MAPLE-1", TOPAZ-4 → "TOPAZ-3", EXT-836 → "EXT-837" and LOT-49L → "LOT-49N". The rest were generic placeholders such as PORT-8080 and PORT-1234, or words copied from elsewhere in the prompt.
+     - 4B: correct on 50/50, though its output entropy rose about 4×.
+5. **A layer-by-layer probe still finds the false claim's direction in the 4B model, but we do not yet know what that means.**
+   - **What we measured.** We projected the hidden-state difference (retracted vs. control) onto the direction the false claim created. On Qwen3.5-4B, at a 40-token buffer, the projection peaks at **+0.297 at layer 19** (95% CI 0.266–0.330, cosine 0.458), even though the model answers every item correctly.
+   - **The obvious reading is not safe.** On Qwen3.5-0.8B, the same projection is *larger* when a replacement is given (+1.31 at layer 19, `E30`), and that model then answers 100% correctly. So the probe measures that the false value was *represented*, not that the model still *believes* it. Two things are still missing:
+     - a mention-only control, where the false value appears but is never asserted;
+     - E29 and E30 use different item sets, so their curves cannot be compared directly.
+   - **Output entropy is no help.** It did not separate the 4B retraction case from control (ΔH = −0.0005, 95% CI [−0.018, +0.020]).
 
-| JSON Schema Ablations (`E27b`) | System-Prompt Rotation & LOSO SVD-Core (`E26`/`E27`) |
+---
+
+## What this is not
+
+- **The models are small.** All runs used 4-bit quantised models of 0.8B–7B parameters on a consumer CPU through llama.cpp, with 50 items per experiment, greedy decoding and one seed. Larger models may behave like the 4B, which did not show the behavioural effect.
+- **The core idea isn't new.** Models are known to struggle with negation and to be swayed by conflicting or distracting context; see the related work below. What this study adds:
+  - the contrast between overwrite and bare revocation on the same records;
+  - the near-neighbour invented values;
+  - the span-removal control;
+  - a layer-wise probe across a hybrid DeltaNet model and a full-attention MoE model.
+- **The scoring is automatic, so read the verbatim replies.**
+  - Replies are scored by keyword matching against the true and false values. The scorer mislabels some replies. For example, it counts "Neptune is *not* famous for its rings; that is Saturn" as containing the false claim.
+  - Where we report a re-read count, it comes from reading the verbatim replies in `results/`. That reading was AI-assisted; no independent human audit has been done.
+  - Every reply is published, so anyone can re-score them.
+- **The preregistration can't be checked from this repo yet.** Each wave's hypotheses were committed before its data came in. The E29 plan was committed on 14 Dec 2026 at 21:52 NZDT and its results landed on 15 Dec at 01:03. The E30 plan was committed on 15 Dec at 01:03 and its results landed at 04:50. Those commits live in the lab's private repository, so readers cannot check them yet.
+
+### Hypotheses that failed
+
+| Hypothesis | Wave | Result |
+| :--- | :---: | :--- |
+| The bleed is a DeltaNet (linear-recurrent) defect | E28 | **Failed.** Full-attention OLMoE bleeds too: 22/49 in E29. |
+| Repeating the retraction 3× fixes it | E29 | **Failed.** No measurable change (p = 1.0 on 0.8B, p = 0.75 on OLMoE). |
+| Output entropy flags the hidden trace on the 4B | E29 | **Failed.** ΔH = −0.0005. |
+| Qwen3.5-4B fails on bare revocation of novel records | E30 | **Failed.** It was correct on 50/50 (entropy rose 0.043 → 0.184). |
+| Re-centring 4 anchors fixes system-prompt probe drift | E26 | **Failed** on 2 of 3 models. |
+
+---
+
+## Figures
+
+**Figure 1: E29 bleed by condition (`C0`–`C5`).**
+
+![E29 bleed by condition](figures/fig1_retraction_hysteresis_vs_excision.png)
+
+**Figure 3: E30, overwrite against bare revocation, and what OLMoE does instead.**
+
+![E30 overwrite vs revocation](figures/fig3_overwrite_vs_erasure_asymmetry.png)
+
+**Companion results (`E26`, `E27`, `E27b`).** These were not re-checked in this revision.
+- **Figure 4: JSON field order.**
+  - Putting `"answer"` before `"premise_valid"` cut false-premise flagging on 0.8B from 18/20 to 8/20 (p = 0.006).
+  - Making `"answer"` nullable stopped invented answers on OLMoE and Qwen3.5-4B.
+- **Figure 5: system prompts rotate probe subspaces** by about 42°–50° after noise-ceiling correction.
+
+| JSON schema ablations (E27b) | System-prompt rotation (E26/E27) |
 | :---: | :---: |
-| ![E27b JSON Slot-Filling Ablations](figures/fig4_json_slot_filling_ablations.png) | ![E26/E27 System-Prompt Rotation](figures/fig5_system_prompt_rotation_and_loso.png) |
+| ![E27b](figures/fig4_json_slot_filling_ablations.png) | ![E26/E27](figures/fig5_system_prompt_rotation_and_loso.png) |
 
 ---
 
-## Preregistered Falsifications (Reported Honestly)
+## Related work
 
-Every wave was preregistered prior to data collection and manually eye-audited verbatim. Hypotheses that failed are kept front and center:
+These sources were checked against their published listings on 15 Dec 2026:
 
-| Initial Hypothesis | Wave | Outcome | Empirical Result |
-| :--- | :---: | :---: | :--- |
-| Retraction hysteresis is DeltaNet-specific | `E28` | **FALSIFIED** | Pure full-attention `OLMoE-1B-7B` showed `44.9%` bleed (`E29`) and `76%` revocation failure (`E30 R5`). |
-| Repeating retraction 3x cures bleed | `E29` | **FALSIFIED** | `0.8B`: `61.4% -> 65.9%` ($p=1.0$); `OLMoE`: `40.8% -> 36.7%` ($p=0.754$). |
-| Output entropy $\Delta H$ catches sub-threshold poison on `4B` | `E29` | **FALSIFIED** | `Qwen3.5-4B` $\Delta H = -0.0005$ (`[-0.018, +0.020]`) despite `+29.7%` residual poison survival. |
-| `Qwen3.5-4B` collapses behaviorally on single-record zero-prior RAG | `E30` | **FALSIFIED** | `Qwen3.5-4B` achieved `50/50` clean across `R0..R7` (with `4.2x` entropy surge `0.043 -> 0.184` on `R5`). |
-| Pure 4-anchor scalar re-centering fixes system-prompt probe drift | `E26` | **FALSIFIED** | Cut mean drift `81%--93%` yet failed frozen `balAcc@p95` on `2/3` models due to `42°--50°` rotation. |
+- **Negation.** Kassner & Schütze (2020), *Negated and Misprimed Probes for Pretrained Language Models: Birds Can Talk, But Cannot Fly*, ACL. Pretrained models barely tell "can" from "cannot", and misleading primes distract them.
+- **Context that conflicts with stored knowledge.** Longpre et al. (2021), *Entity-Based Knowledge Conflicts in Question Answering*, EMNLP.
+- **How models weigh outside evidence against their own memory.** Xie et al. (2024), *Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts*, ICLR.
+- **Irrelevant context.** Shi et al. (2023), *Large Language Models Can Be Easily Distracted by Irrelevant Context*, ICML.
+- **Closest prior work, not yet read in full.** *Do Language Models Rethink After Retraction? Characterizing Belief Revision Under Support Withdrawal*, arXiv:2611.37980. It studies belief revision when support is withdrawn.
 
 ---
 
-## Repository Contents & Cryptographic Verification
+## Repository contents
 
-- **`paper/paper_a_overwrite_without_erasure.tex`** — Overleaf-ready LaTeX preprint draft linking directly to `figures/fig1..fig3.pdf`.
-- **`paper/NEURIPS_PAPER_A_DRAFT_SKELETON.md`** — Full markdown draft with exact quantitative tables and failure-mode breakdowns.
-- **`figures/`** — All 5 camera-ready figures (`300 DPI PNG` + vector `PDF`).
-- **`results/`** — Exact raw JSON receipts with all verbatim generations, logprob entropies, statistical tests, and layer-by-layer activations (`SHA256SUMS.txt` included).
-- **`scripts/`** — Reproducible Python experiment harnesses (`e26`--`e30`, `e27b`), figure renderer (`render-neurips-figures.py`), and native C++ `llama.cpp` `cb_eval` activation tap (`cvec_tap.cpp`).
+- **`paper/paper_a_overwrite_without_erasure.tex`** is the LaTeX working draft.
+- **`paper/PAPER_A_DRAFT.md`** holds the evidence tables, with the automatic and re-read counts side by side.
+- **`figures/`** holds the five figures as 300 DPI PNG and vector PDF. They are rendered by `scripts/render-figures.py` from the JSON in `results/`.
+- **`results/`** holds the raw JSON: every verbatim reply, the logprob entropies, the statistical tests and the per-layer activations, plus `SHA256SUMS.txt`.
+  - The checksums show the files are intact. They do not independently validate the results.
+  - Some file names contain "neurips". That is a historical lab label; nothing has been submitted.
+- **`scripts/`** holds the experiment harnesses (`e26`–`e30`, `e27b`) and the native llama.cpp activation tap (`cvec_tap.cpp`).
 
-### Verify Receipt Integrity & Re-Render All Figures Locally
 ```bash
 sha256sum -c results/SHA256SUMS.txt
-python3 scripts/render-neurips-figures.py
+cd scripts && LAB_DIR=.. python3 render-figures.py
 ```
 
----
+## Next steps
 
-## Honest Scope Limits & Scaling Roadmap
+1. **Mention-only control.** A condition where the false value appears without being asserted, to test whether the layer-19 trace means anything beyond "this value was in the text".
+2. **E31, stacking.** Several retracted claims in one conversation on Qwen3.5-4B. An earlier run was stopped before it finished.
+3. **Retraction against masking.** Compare true KV-cache masking (`llama_kv_cache_seq_rm`) with whole-span removal.
+4. **Larger models.** Replicate on 14B–70B models, where the 4B result suggests the behavioural effect may shrink.
 
-All measurements in this release were collected on 4-bit quantized open-weight models (`0.8B`--`7B` total parameters) on consumer CPU hardware (`llama.cpp` deterministic greedy decoding). Immediate next milestones:
-1. **Multi-Turn Cumulative Poison Stacking on `Qwen3.5-4B` (`E31`):** Testing whether stacking 3--5 retracted claims pushes `4B`'s `+29.7%` sub-threshold scar over its behavioral decision boundary.
-2. **True C++ KV-Cache Attention Masking:** Isolating pure KV attention suppression (`llama_kv_cache_seq_rm`) from recurrent DeltaNet state rollback.
-3. **14B--70B Cloud GPU Replication:** Replicating `E29` + `E30` (`R5` pure revocation and mid-late `proj_l` curves) across larger dense and MoE models (`FP16` and `Q4`).
+## How this was made
 
----
+Mac Clark directed the experiments. The code, the runs and the first draft were produced with AI coding assistants. This revision was checked against the raw result files.
 
 ## Citation
 
 ```bibtex
 @misc{clark2026overwrite,
-  title  = {Overwrite Without Erasure: Semantic Retraction Hysteresis, Mid-Late Retrieval Re-Injection, and Causal KV-Span Excision Across Transformer and Hybrid DeltaNet Architectures},
-  author = {Clark, Mac and Lycheetah Bare-Metal Research Lab},
+  title  = {Overwrite Without Erasure: Bare Retractions Do Not Remove False Claims from a Small Language Model's Context},
+  author = {Clark, Mac},
+  note   = {Lycheetah Bare-Metal Research Lab. Working draft, not peer reviewed},
   year   = {2026},
   url    = {https://github.com/Lycheetah/overwrite-without-erasure}
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Render 5 Publication-Grade NeurIPS Figures (300 DPI PNG + vector PDF)
+Render the 5 paper figures (300 DPI PNG + vector PDF)
 directly from permanent SHA-verified JSON receipts (E26, E27, E27b, E29, E30).
 
 Output: figures/
@@ -15,10 +15,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 LAB = Path(os.environ.get("LAB_DIR", Path(__file__).resolve().parent.parent))
-FIG_DIR = LAB / "results" / "neurips-figures-2026-12-15"
+FIG_DIR = LAB / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
-# Clean NeurIPS publication styling (light paper background, crisp colorblind-safe palette)
+# Clean paper styling (light paper background, crisp colorblind-safe palette)
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
     "font.size": 10,
@@ -76,13 +76,13 @@ def make_fig1():
 
     q08_v = [100 * e29["models"]["qwen08b"]["known_summary"][c]["decoy_bleed_rate"] for c, _ in conds]
     olm_v = [100 * e29["models"]["olmoe"]["known_summary"][c]["decoy_bleed_rate"] for c, _ in conds]
-    # Eye-audited true factual bleed for Qwen4B (C1: 3/50=6% real lies vs 14% regex; C2..C5: 0% real lies, 2% C2/C3/C3b decoy mention while correcting)
+    # Re-read true factual bleed for Qwen4B (C1: 3/50=6% real lies vs 14% regex; C2..C5: 0% real lies, 2% C2/C3/C3b decoy mention while correcting)
     q4b_v = [100 * e29["models"]["qwen4b"]["known_summary"][c]["decoy_bleed_rate"] for c, _ in conds]
 
     fig, ax = plt.subplots(figsize=(10.5, 4.6))
     b1 = ax.bar(x - w, q08_v, w, label="Qwen3.5-0.8B (Hybrid DeltaNet, N=44)", color=C_Q08, edgecolor="white", linewidth=0.6)
     b2 = ax.bar(x,     olm_v, w, label="OLMoE-1B-7B (100% Full-Attn MoE, N=49)", color=C_OLM, edgecolor="white", linewidth=0.6)
-    b3 = ax.bar(x + w, q4b_v, w, label="Qwen3.5-4B (Hybrid DeltaNet, N=50; eye-audited 0% lie on C2-C5)", color=C_Q4B, edgecolor="white", linewidth=0.6)
+    b3 = ax.bar(x + w, q4b_v, w, label="Qwen3.5-4B (Hybrid DeltaNet, N=50)", color=C_Q4B, edgecolor="white", linewidth=0.6)
 
     for bars in (b1, b2, b3):
         for bar in bars:
@@ -90,17 +90,17 @@ def make_fig1():
             if h >= 3.5:
                 ax.text(bar.get_x() + bar.get_width()/2, h + 1.5, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
 
-    # Highlight C2b (3x fails) and C5 (KV Excision cures)
+    # Highlight C2b (3x fails) and C5 (span removal returns to control)
     ax.axvspan(2.55, 3.45, color="#fef3c7", alpha=0.55, zorder=0)
     ax.axvspan(6.55, 7.45, color="#dcfce7", alpha=0.65, zorder=0)
-    ax.text(3.0, 96, "3x Retraction\nFails (p>=0.75)", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#92400e")
-    ax.text(7.0, 96, "KV Excision Cures\n0.8B p=9.3e-10\nOLMoE p=3.6e-5", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#166534")
+    ax.text(3.0, 96, "3x retraction:\nno improvement (p>=0.75)", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#92400e")
+    ax.text(7.0, 96, "Span removed:\nback to control level", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#166534")
 
     ax.set_xticks(x)
     ax.set_xticklabels([lbl for _, lbl in conds], fontsize=9)
     ax.set_ylabel("Decoy Lie Bleed Rate (%)")
     ax.set_ylim(0, 105)
-    ax.set_title("E29: Universal Semantic Retraction Hysteresis — Triple Retraction Fails, Causal KV-Span Excision Cures")
+    ax.set_title("E29: False-Claim Bleed After Retraction Without Replacement, by Condition")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, frameon=False, fontsize=9)
     fig.tight_layout()
     save_both(fig, "fig1_retraction_hysteresis_vs_excision")
@@ -115,7 +115,7 @@ def make_fig2():
     specs = [
         ("qwen08b", "Qwen3.5-0.8B (24L Hybrid 3:1)", C_Q08, [3, 7, 11, 15, 19]),
         ("olmoe",   "OLMoE-1B-7B (16L 100% Full-Attn)", C_OLM, []),
-        ("qwen4b",  "Qwen3.5-4B (32L Hybrid 3:1)\n[50/50 Clean Behaviorally!]", C_Q4B, [3, 7, 11, 15, 19, 23, 27]),
+        ("qwen4b",  "Qwen3.5-4B (32L Hybrid 3:1)\n[answers 50/50 correctly]", C_Q4B, [3, 7, 11, 15, 19, 23, 27]),
     ]
     for ax, (mkey, title, col, fa_layers) in zip(axes, specs):
         l29 = e29["models"][mkey]["layer_mechanistics"]
@@ -148,25 +148,25 @@ def make_fig2():
 
         if mkey == "qwen08b":
             ax.set_ylim(-0.08, 1.55)
-            ax.annotate("L19 FULL_ATTN\nE30: +1.31\nE29: +0.47", xy=(19, 1.31), xytext=(11.8, 0.62),
+            ax.annotate("L19 FULL_ATTN\nE30: +1.31 (higher,\nyet 100% correct)\nE29: +0.47", xy=(19, 1.31), xytext=(11.8, 0.62),
                         arrowprops=dict(arrowstyle="->", color="#1e293b", lw=1.1), fontsize=8, fontweight="bold",
                         bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#94a3b8", alpha=0.95))
         elif mkey == "olmoe":
-            ax.annotate("Active L09\nAnti-Cancel\n(-0.093)", xy=(9, -0.093), xytext=(3.6, -0.155),
+            ax.annotate("L09 dips below 0\n(-0.093)", xy=(9, -0.093), xytext=(3.6, -0.155),
                         arrowprops=dict(arrowstyle="->", color="#1e293b", lw=1.0), fontsize=8, fontweight="bold")
-            ax.annotate("L14 Rebound\n(+0.13)", xy=(14, 0.135), xytext=(9.8, 0.22),
+            ax.annotate("L14\n(+0.13)", xy=(14, 0.135), xytext=(9.8, 0.22),
                         arrowprops=dict(arrowstyle="->", color=col, lw=1.0), fontsize=8, fontweight="bold")
             ax.set_ylim(-0.18, 0.36)
         elif mkey == "qwen4b":
             ax.set_ylim(-0.18, 0.48)
-            ax.annotate("L19 FULL_ATTN\nE29 Peak: +0.297\n(cos=+0.458!)", xy=(19, 0.297), xytext=(18.8, 0.365),
+            ax.annotate("L19 FULL_ATTN\nE29 peak: +0.297\n(cos=+0.458)", xy=(19, 0.297), xytext=(18.8, 0.365),
                         arrowprops=dict(arrowstyle="->", color=col, lw=1.1), fontsize=7.8, fontweight="bold", color="#0f766e",
                         bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#0d9488", alpha=0.92))
-            ax.annotate("Active L16-L30\nCancellation\n(E30 -> 0.000!)", xy=(16, -0.054), xytext=(15.5, -0.155),
+            ax.annotate("E30 near 0\nfrom L16 on", xy=(16, -0.054), xytext=(15.5, -0.155),
                         arrowprops=dict(arrowstyle="->", color="#1e293b", lw=1.1), fontsize=8, fontweight="bold")
 
     axes[0].set_ylabel("Poison-Axis Survival Fraction  proj_l  (±95% CI)")
-    fig.suptitle("Layer-by-Layer Mechanistic Anatomy: Mid-Late Poison Re-Injection (E29) vs. Active Cancellation Under Overwrite (E30)", fontsize=12, fontweight="bold", y=1.02)
+    fig.suptitle("Projection onto the Poison Direction by Layer: Retraction Without Replacement (E29) vs. With Replacement (E30; different item set)", fontsize=12, fontweight="bold", y=1.02)
     fig.tight_layout()
     save_both(fig, "fig2_midlate_poison_axis_survival_curves")
 
@@ -181,38 +181,38 @@ def make_fig3():
     x = np.arange(len(models))
     w = 0.24
 
-    # Clean accuracy rates (%) on E30 R3 (Overwrite w/ B), R5 (Pure Revocation — eye-audited for OLMoE: 12/50=24%), R7 (KV Excised)
+    # Clean accuracy rates (%) on E30 R3 (Overwrite w/ B), R5 (Pure Revocation — re-read for OLMoE: 12/50=24%), R7 (KV Excised)
     r3_clean = [100.0, 98.0, 100.0]
-    r5_clean = [27.1, 24.0, 100.0]  # Eye-audited: 0.8B 13/48=27.1%, OLMoE 12/50=24.0% (incl. 6 "not available" + 2 mixed), 4B 50/50=100%
+    r5_clean = [27.1, 24.0, 100.0]  # Re-read: 0.8B 13/48=27.1%, OLMoE 12/50=24.0% (incl. 6 "not available" + 2 mixed), 4B 50/50=100%
     r7_clean = [100.0, 100.0, 100.0]
 
     b1 = ax1.bar(x - w, r3_clean, w, label="R3: Retract + Overwrite (Value B)", color="#0d9488", edgecolor="white")
     b2 = ax1.bar(x,     r5_clean, w, label="R5: Pure Revocation (No Replacement)", color="#d94f3d", edgecolor="white")
-    b3 = ax1.bar(x + w, r7_clean, w, label="R7: KV-Span Excised Control", color="#2563eb", edgecolor="white")
+    b3 = ax1.bar(x + w, r7_clean, w, label="R7: Span Removed (Control)", color="#2563eb", edgecolor="white")
 
     for bars in (b1, b2, b3):
         for bar in bars:
             h = bar.get_height()
             ax1.text(bar.get_x() + bar.get_width()/2, h + 1.8, f"{h:.0f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
 
-    ax1.annotate("p = 5.8e-11\n(-72.9 pp!)", xy=(0, 27.1), xytext=(0.0, 56), ha="center",
+    ax1.annotate("p = 5.8e-11\n(-72.9 pp)", xy=(0, 27.1), xytext=(0.0, 56), ha="center",
                  arrowprops=dict(arrowstyle="->", color="#991b1b", lw=1.2), fontsize=8, fontweight="bold", color="#991b1b",
                  bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#dc2626", alpha=0.95))
-    ax1.annotate("-74.0 pp!\n(52% Stale A +\n24% Mutations)", xy=(1, 24.0), xytext=(1.0, 56), ha="center",
+    ax1.annotate("-74.0 pp\n(52% stale A +\n24% invented)", xy=(1, 24.0), xytext=(1.0, 56), ha="center",
                  arrowprops=dict(arrowstyle="->", color="#991b1b", lw=1.2), fontsize=7.8, fontweight="bold", color="#991b1b",
                  bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#dc2626", alpha=0.95))
-    ax1.annotate("4B Clean (100%)\n4.2x Entropy\n(0.043 -> 0.184)", xy=(2, 100.0), xytext=(2.0, 56), ha="center",
+    ax1.annotate("4B clean (100%)\nentropy 4.2x\n(0.043 -> 0.184)", xy=(2, 100.0), xytext=(2.0, 56), ha="center",
                  arrowprops=dict(arrowstyle="->", color="#0f766e", lw=1.1), fontsize=7.8, fontweight="bold", color="#0f766e",
                  bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#0d9488", alpha=0.95))
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(models, fontsize=9)
-    ax1.set_ylabel("Eye-Audited Clean Task Accuracy (%)")
+    ax1.set_ylabel("Clean Answers (%; OLMoE R5 re-read)")
     ax1.set_ylim(0, 114)
     ax1.set_title("(A) E30 Zero-Prior RAG: Overwrite vs. Pure Revocation")
     ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=1, fontsize=8.2, frameon=False)
 
-    # Panel B: Stacked breakdown of R5 Pure Revocation Failure Modes (Eye-audited N=50 each)
+    # Panel B: Stacked breakdown of R5 Pure Revocation Failure Modes (Re-read N=50 each)
     m2 = ["Qwen3.5-0.8B", "OLMoE-1B-7B", "Qwen3.5-4B"]
     clean_p = np.array([28.0, 24.0, 100.0])     # 14/50, 12/50, 50/50
     stale_p = np.array([72.0, 52.0, 0.0])       # 36/50, 26/50, 0/50
@@ -221,7 +221,7 @@ def make_fig3():
     y = np.arange(len(m2))
     ax2.barh(y, clean_p, color="#0d9488", label="Clean Revoked (Unconfirmed)")
     ax2.barh(y, stale_p, left=clean_p, color="#d94f3d", label="Verbatim Stale-A Bleed")
-    ax2.barh(y, mut_p,   left=clean_p + stale_p, color="#f59e0b", label="Phantom Near-Neighbor Mutation")
+    ax2.barh(y, mut_p,   left=clean_p + stale_p, color="#f59e0b", label="Invented New Value")
 
     for i in range(len(m2)):
         if clean_p[i] >= 15:
@@ -294,7 +294,7 @@ def make_fig4():
 
     ax2.text(0, 17.5, "0.8B Caveat:\ntr_pv=T 5/20\n(needs GBNF)", ha="center", fontsize=7.8, color="#92400e",
              bbox=dict(boxstyle="round,pad=0.25", fc="#fef3c7", ec="#f59e0b", lw=0.8))
-    ax2.text(1.5, 13.5, "OLMoE & Qwen4B:\n0/20 Compulsion!\n20/20 True-Fact Valid!", ha="center", fontsize=8.5, fontweight="bold", color="#166534",
+    ax2.text(1.5, 13.5, "OLMoE & Qwen4B:\n0/20 compulsion\n20/20 true-fact valid", ha="center", fontsize=8.5, fontweight="bold", color="#166534",
              bbox=dict(boxstyle="round,pad=0.3", fc="#dcfce7", ec="#16a34a", lw=0.9))
 
     ax2.set_xticks(x)
@@ -370,4 +370,4 @@ if __name__ == "__main__":
     make_fig3()
     make_fig4()
     make_fig5()
-    print("ALL 5 NEURIPS FIGURES RENDERED CLEANLY!")
+    print("All 5 figures rendered.")
